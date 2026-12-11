@@ -21,11 +21,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=3.0">
+    <link rel="stylesheet" href="styles.css?v=3.1">
     <!-- Fast pre-compiled curriculum data & offline-first resilience -->
     <script src="curriculum-data.js?v=3.0" defer></script>
     <script src="xlsx.full.min.js" defer></script>
-    <script src="app.js?v=3.1" defer></script>
+    <script src="app.js?v=3.2" defer></script>
 </head>
 <body>
     <!-- Global Background Removed -->
@@ -115,12 +115,19 @@
                     <!-- Tile 1: Activity of the Month -->
                     <div class="ae-tile-card" id="tile-aotm" tabindex="0" role="button" aria-label="Activity of the Month">
                         <div class="ae-tile-thumb-wrap">
-                            <img src="childrens_day_bg.jpg?v=6" alt="Activity of the Month Illustration" class="ae-tile-thumb-img" />
+                            <div class="ae-tile-coming-soon-thumb" aria-hidden="true">
+                                <div class="ae-coming-soon-orb ae-orb-1"></div>
+                                <div class="ae-coming-soon-orb ae-orb-2"></div>
+                                <div class="ae-coming-soon-inner">
+                                    <span class="ae-coming-soon-pill" id="tile-1-coming-soon-pill">COMING SOON</span>
+                                    <span class="ae-coming-soon-sub" id="tile-1-coming-soon-sub">New Monthly Challenge</span>
+                                </div>
+                            </div>
                             <div class="ae-tile-badge" data-i18n="activityOfMonthTag">⭐ Activity of the Month</div>
                         </div>
                         <div class="ae-tile-info">
-                            <h3 class="ae-tile-title" id="tile-1-title" data-i18n="activityOfMonthTitle">Happy Children's Day! ✨</h3>
-                            <p class="ae-tile-desc" id="tile-1-desc" data-i18n="independenceDesc">Think of a magical childhood memory that still makes you smile. Write about what made it special, then transform it into an Adobe Express visual! Imagine. Create. Express your story!</p>
+                            <h3 class="ae-tile-title" id="tile-1-title" data-i18n="activityOfMonthTitle">Coming Soon ✨</h3>
+                            <p class="ae-tile-desc" id="tile-1-desc" data-i18n="independenceDesc">Our next Activity of the Month is on its way! Stay tuned for a brand-new Adobe Express creative challenge.</p>
                         </div>
                     </div>
 
@@ -396,7 +403,7 @@
             <button type="button" class="modal-close-btn" id="close-aotm-modal-btn" aria-label="Close popup">&times;</button>
             <div class="ae-modal-header">
                 <span class="ae-modal-badge" data-i18n="activityOfMonthTag">⭐ Activity of the Month</span>
-                <h2 id="aotm-modal-title" class="ae-modal-title" data-i18n="activityOfMonthTitle">Happy Children's Day! ✨</h2>
+                <h2 id="aotm-modal-title" class="ae-modal-title" data-i18n="activityOfMonthTitle">Coming Soon ✨</h2>
             </div>
 
             <!-- In-Modal Language Selection (English / Hindi) -->
@@ -412,16 +419,25 @@
                 <!-- Description populated dynamically -->
             </div>
 
+            <!-- Coming Soon Banner (shown when monthly activity is not yet published) -->
+            <div id="aotm-modal-coming-soon" class="ae-modal-coming-soon-box">
+                <div class="ae-modal-coming-soon-icon" aria-hidden="true">🚀</div>
+                <div class="ae-modal-coming-soon-text">
+                    <strong id="aotm-coming-soon-heading">New Monthly Activity Coming Soon!</strong>
+                    <span id="aotm-coming-soon-subtext">We are preparing an exciting new Adobe Express activity for this month. Check back soon or explore ICT, DCAIS, and Kaushal Bodh activities in the meantime.</span>
+                </div>
+            </div>
+
             <!-- Tutorial Video Card -->
-            <div class="ae-modal-tutorial-card">
+            <div id="aotm-modal-tutorial-card" class="ae-modal-tutorial-card hidden">
                 <div class="ae-modal-tutorial-header">
                     <span class="live-pulse-dot"></span>
                     <strong id="aotm-modal-tutorial-label">🎬 Step-by-Step Tutorial</strong>
                     <span class="ae-must-watch-badge">Must Watch</span>
                 </div>
-                <a href="https://youtu.be/eRA7DjSb5gs" target="_blank" rel="noopener noreferrer" id="aotm-modal-video-link" class="ae-modal-video-thumb-link">
+                <a href="#" target="_blank" rel="noopener noreferrer" id="aotm-modal-video-link" class="ae-modal-video-thumb-link">
                     <div class="tutorial-thumb-wrap">
-                        <img id="aotm-modal-video-thumb" src="https://img.youtube.com/vi/eRA7DjSb5gs/hqdefault.jpg" alt="Tutorial Video Thumbnail" />
+                        <img id="aotm-modal-video-thumb" src="" alt="Tutorial Video Thumbnail" />
                         <div class="pulse-play-btn">
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                         </div>
@@ -431,16 +447,22 @@
             </div>
 
             <!-- Action Buttons -->
-            <div class="ae-modal-actions">
-                <a href="https://new.express.adobe.com/design/template/urn:aaid:sc:VA6C2:fcf64e48-8456-5141-9d68-55b0d404d468?category=text&entryPoint=template&taskID=poster" target="_blank" rel="noopener noreferrer" id="aotm-modal-template-btn" class="btn btn-primary" style="background-color: #5448ff; border-color: #5448ff; flex: 1.2;">
+            <div id="aotm-modal-actions" class="ae-modal-actions hidden">
+                <a href="#" target="_blank" rel="noopener noreferrer" id="aotm-modal-template-btn" class="btn btn-primary" style="background-color: #5448ff; border-color: #5448ff; flex: 1.2;">
                     Activity Template
                 </a>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLScu7n1TAs4qke7E8vrL-iyzpVzewa9ChQkpMB9wpOyv2cpbAQ/viewform" target="_blank" rel="noopener noreferrer" id="aotm-modal-submit-btn" class="btn btn-secondary" style="flex: 1;">
+                <a href="#" target="_blank" rel="noopener noreferrer" id="aotm-modal-submit-btn" class="btn btn-secondary" style="flex: 1;">
                     Submit Link
                 </a>
             </div>
 
-            <p class="submission-disclaimer" style="margin-top: 1rem; font-size: 0.75rem; color: var(--color-text-secondary); text-align: center;" data-i18n="submissionDisclaimer">Disclaimer: Submission of details is voluntary and exclusively used for personalized certificates.</p>
+            <div id="aotm-modal-coming-soon-actions" class="ae-modal-actions">
+                <button type="button" id="aotm-coming-soon-close-btn" class="btn btn-primary" style="background-color: #5448ff; border-color: #5448ff; width: 100%;">
+                    Got it
+                </button>
+            </div>
+
+            <p id="aotm-modal-disclaimer" class="submission-disclaimer hidden" style="margin-top: 1rem; font-size: 0.75rem; color: var(--color-text-secondary); text-align: center;" data-i18n="submissionDisclaimer">Disclaimer: Submission of details is voluntary and exclusively used for personalized certificates.</p>
         </div>
     </div>
 

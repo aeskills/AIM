@@ -192,22 +192,36 @@ const MONTH_TRANSLATION_MAP = {
 
 const MONTHLY_ACTIVITIES = {
     en: {
-        title: "Happy Children's Day! ✨",
-        desc: "<p style=\"margin: 0 0 0.25rem 0; line-height: 1.38;\">Think of a magical childhood memory that still makes you smile—celebrating Diwali with family, playing with friends, or summer holidays at grandparents’ home. Write about what happened, what made the moment special, how you felt, and why you will always remember it. Then watch the tutorial to transform your memory into a beautiful visual.</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.82rem;\">Imagine. Create. Express your story!</div>",
-        templateUrl: "https://new.express.adobe.com/design/template/urn:aaid:sc:VA6C2:fcf64e48-8456-5141-9d68-55b0d404d468?category=text&entryPoint=template&taskID=poster",
-        videoUrl: "https://youtu.be/eRA7DjSb5gs",
-        videoId: "eRA7DjSb5gs",
+        comingSoon: true,
+        title: "Coming Soon ✨",
+        tileDesc: "Our next Activity of the Month is on its way! Stay tuned for a brand-new Adobe Express creative challenge.",
+        desc: "<p style=\"margin: 0 0 0.25rem 0; line-height: 1.45;\">Our next Activity of the Month is on its way! Stay tuned for a brand-new creative challenge built on Adobe Express.</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.82rem; margin-top: 0.35rem;\">Imagine. Create. Express your story!</div>",
+        comingSoonPill: "COMING SOON",
+        comingSoonSub: "New Monthly Challenge",
+        comingSoonHeading: "New Monthly Activity Coming Soon!",
+        comingSoonSubtext: "We are preparing an exciting new Adobe Express activity for this month. Check back soon or explore ICT, DCAIS, and Kaushal Bodh activities in the meantime.",
+        closeBtnText: "Got it",
+        templateUrl: "",
+        videoUrl: "",
+        videoId: "",
         videoTitle: "Tutorial",
         videoSubtitle: "Watch before you design",
         btnText: "Activity Template",
         watchBtnText: "▶ Watch"
     },
     hi: {
-        title: "बाल दिवस की शुभकामनाएँ! ✨",
-        desc: "<p style=\"margin: 0 0 0.25rem 0; line-height: 1.38;\">Adobe Express के साथ अपने बचपन की यादों को जीवंत बनाएँ! अपने बचपन की किसी जादुई और प्यारी याद के बारे में सोचिए, जिसे याद करके आज भी आपके चेहरे पर मुस्कान आ जाती है। यह परिवार के साथ दिवाली मनाने की याद हो सकती है, दोस्तों के साथ खेलने की या नाना-नानी अथवा दादा-दादी के घर गर्मियों की छुट्टियाँ बिताने की। लिखिए कि उस दिन क्या हुआ था, वह पल आपके लिए खास क्यों था, आपको कैसा महसूस हुआ और आप उसे हमेशा क्यों याद रखना चाहेंगे। इसके बाद ट्यूटोरियल देखिए और सीखिए कि Adobe Express की मदद से अपनी बचपन की याद को एक सुंदर और रचनात्मक चित्र में कैसे बदलें।</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.82rem;\">कल्पना करें। रचना करें। अपनी कहानी को रचनात्मक रंगों में सजाएँ!</div>",
-        templateUrl: "https://new.express.adobe.com/design/template/urn:aaid:sc:VA6C2:3fda717c-85e0-57ed-8cab-bf340edd76d9?category=text&entryPoint=template&taskID=poster",
-        videoUrl: "https://youtu.be/M1s8vTaJLrY",
-        videoId: "M1s8vTaJLrY",
+        comingSoon: true,
+        title: "जल्द आ रहा है ✨",
+        tileDesc: "महीने की अगली गतिविधि जल्द ही आ रही है! Adobe Express पर एक नई रचनात्मक चुनौती के लिए जुड़े रहें।",
+        desc: "<p style=\"margin: 0 0 0.25rem 0; line-height: 1.45;\">महीने की अगली गतिविधि जल्द ही आ रही है! Adobe Express पर बनी एक नई रचनात्मक चुनौती के लिए जुड़े रहें।</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.82rem; margin-top: 0.35rem;\">कल्पना करें। रचना करें। अपनी कहानी को रचनात्मक रंगों में सजाएँ!</div>",
+        comingSoonPill: "जल्द आ रहा है",
+        comingSoonSub: "नई मासिक गतिविधि",
+        comingSoonHeading: "नई मासिक गतिविधि जल्द आ रही है!",
+        comingSoonSubtext: "हम इस महीने के लिए Adobe Express पर एक नई और रोचक गतिविधि तैयार कर रहे हैं। तब तक आप ICT, DCAIS और कौशल बोध गतिविधियाँ देख सकते हैं।",
+        closeBtnText: "ठीक है",
+        templateUrl: "",
+        videoUrl: "",
+        videoId: "",
         videoTitle: "ट्यूटोरियल",
         videoSubtitle: "डिज़ाइन करने से पहले देखें",
         btnText: "गतिविधि टेम्पलेट",
@@ -220,9 +234,9 @@ const translations = {
         welcomeTitle: "Welcome to AIM",
         welcomeDesc: "AIM is a creative learning space for students in India. Every week you get fresh activities built on Adobe Express. Design posters, generate images, create videos, and build things that are yours.",
         activityOfMonthTag: "Activity of the Month",
-        activityOfMonthTitle: "Happy Children's Day! ✨",
-        independenceTitle: "Happy Children's Day! ✨",
-        independenceDesc: "<p style=\"margin: 0 0 0.25rem 0; line-height: 1.38;\">Think of a magical childhood memory that still makes you smile—celebrating Diwali with family, playing with friends, or summer holidays at grandparents’ home. Write about what happened, what made the moment special, how you felt, and why you will always remember it. Then watch the tutorial to transform your memory into a beautiful visual.</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.82rem;\">Imagine. Create. Express your story!</div>",
+        activityOfMonthTitle: "Coming Soon ✨",
+        independenceTitle: "Coming Soon ✨",
+        independenceDesc: "Our next Activity of the Month is on its way! Stay tuned for a brand-new Adobe Express creative challenge.",
         englishTab: "English",
         hindiTab: "Hindi",
         exploreActivityBtn: "Activity Template",
@@ -367,9 +381,9 @@ const translations = {
         welcomeTitle: "AIM में आपका स्वागत है",
         welcomeDesc: "AIM भारत में छात्रों के लिए एक रचनात्मक शिक्षण स्थल है। हर हफ्ते आपको Adobe Express पर बनी नई गतिविधियाँ मिलती हैं। पोस्टर डिज़ाइन करें, इमेजेस जनरेट करें, वीडियो बनाएँ, और अपनी चीज़ें बनाएँ।",
         activityOfMonthTag: "महीने की गतिविधि",
-        activityOfMonthTitle: "बाल दिवस की शुभकामनाएँ! ✨",
-        independenceTitle: "बाल दिवस की शुभकामनाएँ! ✨",
-        independenceDesc: "<p style=\"margin: 0 0 0.25rem 0; line-height: 1.38;\">Adobe Express के साथ अपने बचपन की यादों को जीवंत बनाएँ! अपने बचपन की किसी जादुई और प्यारी याद के बारे में सोचिए, जिसे याद करके आज भी आपके चेहरे पर मुस्कान आ जाती है। यह परिवार के साथ दिवाली मनाने की याद हो सकती है, दोस्तों के साथ खेलने की या नाना-नानी अथवा दादा-दादी के घर गर्मियों की छुट्टियाँ बिताने की। लिखिए कि उस दिन क्या हुआ था, वह पल आपके लिए खास क्यों था, आपको कैसा महसूस हुआ और आप उसे हमेशा क्यों याद रखना चाहेंगे। इसके बाद ट्यूटोरियल देखिए और सीखिए कि Adobe Express की मदद से अपनी बचपन की याद को एक सुंदर और रचनात्मक चित्र में कैसे बदलें।</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.82rem;\">कल्पना करें। रचना करें। अपनी कहानी को रचनात्मक रंगों में सजाएँ!</div>",
+        activityOfMonthTitle: "जल्द आ रहा है ✨",
+        independenceTitle: "जल्द आ रहा है ✨",
+        independenceDesc: "महीने की अगली गतिविधि जल्द ही आ रही है! Adobe Express पर एक नई रचनात्मक चुनौती के लिए जुड़े रहें।",
         englishTab: "English",
         hindiTab: "Hindi",
         exploreActivityBtn: "गतिविधि टेम्पलेट",
@@ -745,53 +759,6 @@ function setupEventListeners() {
         if (modal) modal.classList.add('hidden');
     };
 
-    // Helper: Update AOTM Modal Display
-    function updateAotmModalDisplay(lang) {
-        const targetLang = (lang === 'hi') ? 'hi' : 'en';
-        const aotmData = MONTHLY_ACTIVITIES[targetLang] || MONTHLY_ACTIVITIES.en;
-        
-        const titleEl = document.getElementById('aotm-modal-title');
-        if (titleEl) titleEl.textContent = aotmData.title;
-
-        const descEl = document.getElementById('aotm-modal-desc');
-        if (descEl) descEl.innerHTML = aotmData.desc;
-
-        const labelEl = document.getElementById('aotm-modal-tutorial-label');
-        if (labelEl) labelEl.textContent = targetLang === 'hi' ? '🎬 ट्यूटोरियल वीडियो' : '🎬 Step-by-Step Tutorial';
-
-        const videoLink = document.getElementById('aotm-modal-video-link');
-        if (videoLink) videoLink.href = aotmData.videoUrl;
-
-        const videoThumb = document.getElementById('aotm-modal-video-thumb');
-        if (videoThumb) {
-            videoThumb.src = `https://img.youtube.com/vi/${aotmData.videoId}/hqdefault.jpg`;
-            videoThumb.alt = aotmData.videoTitle;
-        }
-
-        const templateBtn = document.getElementById('aotm-modal-template-btn');
-        if (templateBtn) {
-            templateBtn.href = aotmData.templateUrl;
-            templateBtn.textContent = aotmData.btnText;
-        }
-
-        const submitBtn = document.getElementById('aotm-modal-submit-btn');
-        if (submitBtn) {
-            submitBtn.textContent = targetLang === 'hi' ? 'लिंक जमा करें' : 'Submit Link';
-        }
-
-        const btnEn = document.getElementById('aotm-modal-lang-en');
-        const btnHi = document.getElementById('aotm-modal-lang-hi');
-        if (btnEn && btnHi) {
-            if (targetLang === 'hi') {
-                btnEn.classList.remove('active');
-                btnHi.classList.add('active');
-            } else {
-                btnHi.classList.remove('active');
-                btnEn.classList.add('active');
-            }
-        }
-    }
-
     // Helper: Open Certificate Modal
     window.openCertModal = function() {
         const modal = document.getElementById('dcais-cert-modal');
@@ -810,6 +777,11 @@ function setupEventListeners() {
         closeAotmBtn.addEventListener('click', () => closeAotmModal());
     }
 
+    const comingSoonCloseBtn = document.getElementById('aotm-coming-soon-close-btn');
+    if (comingSoonCloseBtn) {
+        comingSoonCloseBtn.addEventListener('click', () => closeAotmModal());
+    }
+
     const aotmModal = document.getElementById('aotm-selection-modal');
     if (aotmModal) {
         aotmModal.addEventListener('click', (e) => {
@@ -822,14 +794,12 @@ function setupEventListeners() {
     if (modalLangEn) {
         modalLangEn.addEventListener('click', () => {
             tile1Lang = 'en';
-            updateAotmModalDisplay('en');
             updateAotmDisplay('en');
         });
     }
     if (modalLangHi) {
         modalLangHi.addEventListener('click', () => {
             tile1Lang = 'hi';
-            updateAotmModalDisplay('hi');
             updateAotmDisplay('hi');
         });
     }
@@ -1272,8 +1242,10 @@ function setupEventListeners() {
     if (submitMonthlyActivityBtn) {
         submitMonthlyActivityBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            const targetUrl = submitMonthlyActivityBtn.href || 'https://docs.google.com/forms/d/e/1FAIpQLScu7n1TAs4qke7E8vrL-iyzpVzewa9ChQkpMB9wpOyv2cpbAQ/viewform';
-            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            const targetUrl = submitMonthlyActivityBtn.getAttribute('href');
+            if (targetUrl && targetUrl !== '#') {
+                window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            }
         });
     }
 
@@ -1282,8 +1254,8 @@ function setupEventListeners() {
     if (exploreActivityBtnEn) {
         exploreActivityBtnEn.addEventListener('click', (e) => {
             e.preventDefault();
-            const uri = exploreActivityBtnEn.href || MONTHLY_ACTIVITIES.en.templateUrl;
-            window.open(uri, "_blank", "noopener,noreferrer");
+            const uri = exploreActivityBtnEn.getAttribute('href') || MONTHLY_ACTIVITIES.en.templateUrl;
+            if (uri && uri !== '#') window.open(uri, "_blank", "noopener,noreferrer");
         });
     }
 
@@ -1291,8 +1263,8 @@ function setupEventListeners() {
     if (exploreActivityBtnHi) {
         exploreActivityBtnHi.addEventListener('click', (e) => {
             e.preventDefault();
-            const uri = exploreActivityBtnHi.href || MONTHLY_ACTIVITIES.hi.templateUrl;
-            window.open(uri, "_blank", "noopener,noreferrer");
+            const uri = exploreActivityBtnHi.getAttribute('href') || MONTHLY_ACTIVITIES.hi.templateUrl;
+            if (uri && uri !== '#') window.open(uri, "_blank", "noopener,noreferrer");
         });
     }
 
@@ -1300,8 +1272,8 @@ function setupEventListeners() {
     if (aotmTutorialCardLinkEn) {
         aotmTutorialCardLinkEn.addEventListener('click', (e) => {
             e.preventDefault();
-            const uri = aotmTutorialCardLinkEn.href || MONTHLY_ACTIVITIES.en.videoUrl;
-            window.open(uri, "_blank", "noopener,noreferrer");
+            const uri = aotmTutorialCardLinkEn.getAttribute('href') || MONTHLY_ACTIVITIES.en.videoUrl;
+            if (uri && uri !== '#') window.open(uri, "_blank", "noopener,noreferrer");
         });
     }
 
@@ -1309,8 +1281,8 @@ function setupEventListeners() {
     if (aotmTutorialCardLinkHi) {
         aotmTutorialCardLinkHi.addEventListener('click', (e) => {
             e.preventDefault();
-            const uri = aotmTutorialCardLinkHi.href || MONTHLY_ACTIVITIES.hi.videoUrl;
-            window.open(uri, "_blank", "noopener,noreferrer");
+            const uri = aotmTutorialCardLinkHi.getAttribute('href') || MONTHLY_ACTIVITIES.hi.videoUrl;
+            if (uri && uri !== '#') window.open(uri, "_blank", "noopener,noreferrer");
         });
     }
 
@@ -1321,8 +1293,8 @@ function setupEventListeners() {
             e.preventDefault();
             const currentLang = state.aotmLanguage || state.language || 'en';
             const defaultUrl = (MONTHLY_ACTIVITIES[currentLang] && MONTHLY_ACTIVITIES[currentLang].templateUrl) || MONTHLY_ACTIVITIES.en.templateUrl;
-            const templateUri = exploreActivityBtn.href || defaultUrl;
-            window.open(templateUri, "_blank", "noopener,noreferrer");
+            const templateUri = exploreActivityBtn.getAttribute('href') || defaultUrl;
+            if (templateUri && templateUri !== '#') window.open(templateUri, "_blank", "noopener,noreferrer");
         });
     }
 
@@ -1332,8 +1304,8 @@ function setupEventListeners() {
             e.preventDefault();
             const currentLang = state.aotmLanguage || state.language || 'en';
             const defaultUrl = (MONTHLY_ACTIVITIES[currentLang] && MONTHLY_ACTIVITIES[currentLang].videoUrl) || MONTHLY_ACTIVITIES.en.videoUrl;
-            const targetUri = aotmTutorialCardLink.href || defaultUrl;
-            window.open(targetUri, "_blank", "noopener,noreferrer");
+            const targetUri = aotmTutorialCardLink.getAttribute('href') || defaultUrl;
+            if (targetUri && targetUri !== '#') window.open(targetUri, "_blank", "noopener,noreferrer");
         });
     }
 
@@ -3918,7 +3890,79 @@ function translateUIInternal() {
 }
 
 /**
- * Updates the Activity of the Month card content and template link based on selected language ('en' | 'hi').
+ * Updates the Activity of the Month modal content based on selected language ('en' | 'hi').
+ * @param {'en'|'hi'} lang - Language code.
+ */
+function updateAotmModalDisplay(lang) {
+    const targetLang = (lang === 'hi') ? 'hi' : 'en';
+    const aotmData = MONTHLY_ACTIVITIES[targetLang] || MONTHLY_ACTIVITIES.en;
+    const isComingSoon = Boolean(aotmData.comingSoon);
+
+    const titleEl = document.getElementById('aotm-modal-title');
+    if (titleEl) titleEl.textContent = aotmData.title;
+
+    const descEl = document.getElementById('aotm-modal-desc');
+    if (descEl) descEl.innerHTML = aotmData.desc;
+
+    const comingSoonBox = document.getElementById('aotm-modal-coming-soon');
+    const comingSoonActions = document.getElementById('aotm-modal-coming-soon-actions');
+    const tutorialCard = document.getElementById('aotm-modal-tutorial-card');
+    const modalActions = document.getElementById('aotm-modal-actions');
+    const modalDisclaimer = document.getElementById('aotm-modal-disclaimer');
+
+    if (comingSoonBox) comingSoonBox.classList.toggle('hidden', !isComingSoon);
+    if (comingSoonActions) comingSoonActions.classList.toggle('hidden', !isComingSoon);
+    if (tutorialCard) tutorialCard.classList.toggle('hidden', isComingSoon);
+    if (modalActions) modalActions.classList.toggle('hidden', isComingSoon);
+    if (modalDisclaimer) modalDisclaimer.classList.toggle('hidden', isComingSoon);
+
+    if (isComingSoon) {
+        const headingEl = document.getElementById('aotm-coming-soon-heading');
+        if (headingEl) headingEl.textContent = aotmData.comingSoonHeading;
+        const subtextEl = document.getElementById('aotm-coming-soon-subtext');
+        if (subtextEl) subtextEl.textContent = aotmData.comingSoonSubtext;
+        const closeBoxBtn = document.getElementById('aotm-coming-soon-close-btn');
+        if (closeBoxBtn) closeBoxBtn.textContent = aotmData.closeBtnText || 'Got it';
+    } else {
+        const labelEl = document.getElementById('aotm-modal-tutorial-label');
+        if (labelEl) labelEl.textContent = targetLang === 'hi' ? '🎬 ट्यूटोरियल वीडियो' : '🎬 Step-by-Step Tutorial';
+
+        const videoLink = document.getElementById('aotm-modal-video-link');
+        if (videoLink) videoLink.href = aotmData.videoUrl || '#';
+
+        const videoThumb = document.getElementById('aotm-modal-video-thumb');
+        if (videoThumb && aotmData.videoId) {
+            videoThumb.src = `https://img.youtube.com/vi/${aotmData.videoId}/hqdefault.jpg`;
+            videoThumb.alt = aotmData.videoTitle;
+        }
+
+        const templateBtn = document.getElementById('aotm-modal-template-btn');
+        if (templateBtn) {
+            templateBtn.href = aotmData.templateUrl || '#';
+            templateBtn.textContent = aotmData.btnText;
+        }
+
+        const submitBtn = document.getElementById('aotm-modal-submit-btn');
+        if (submitBtn) {
+            submitBtn.textContent = targetLang === 'hi' ? 'लिंक जमा करें' : 'Submit Link';
+        }
+    }
+
+    const btnEn = document.getElementById('aotm-modal-lang-en');
+    const btnHi = document.getElementById('aotm-modal-lang-hi');
+    if (btnEn && btnHi) {
+        if (targetLang === 'hi') {
+            btnEn.classList.remove('active');
+            btnHi.classList.add('active');
+        } else {
+            btnHi.classList.remove('active');
+            btnEn.classList.add('active');
+        }
+    }
+}
+
+/**
+ * Updates the Activity of the Month card content and modal based on selected language ('en' | 'hi').
  * @param {'en'|'hi'} lang - Language code.
  */
 function updateAotmDisplay(lang) {
@@ -3926,7 +3970,7 @@ function updateAotmDisplay(lang) {
     state.aotmLanguage = targetLang;
     const aotmData = MONTHLY_ACTIVITIES[targetLang] || MONTHLY_ACTIVITIES.en;
 
-    // Tile 1 elements in new Adobe Express layout
+    // Tile 1 elements in Adobe Express layout
     const tile1Title = document.getElementById('tile-1-title');
     if (tile1Title) {
         tile1Title.textContent = aotmData.title;
@@ -3934,9 +3978,17 @@ function updateAotmDisplay(lang) {
 
     const tile1Desc = document.getElementById('tile-1-desc');
     if (tile1Desc) {
-        tile1Desc.innerHTML = targetLang === 'hi'
-            ? 'अपने बचपन की किसी जादुई याद के बारे में सोचिए। लिखिए कि वह पल खास क्यों था और ट्यूटोरियल देखकर इसे Adobe Express से सुंदर चित्र में बदलें! कल्पना करें। रचना करें।'
-            : 'Think of a magical childhood memory that still makes you smile. Write about what made it special, then transform it into an Adobe Express visual! Imagine. Create. Express your story!';
+        tile1Desc.textContent = aotmData.tileDesc || '';
+    }
+
+    const comingSoonPill = document.getElementById('tile-1-coming-soon-pill');
+    if (comingSoonPill && aotmData.comingSoonPill) {
+        comingSoonPill.textContent = aotmData.comingSoonPill;
+    }
+
+    const comingSoonSub = document.getElementById('tile-1-coming-soon-sub');
+    if (comingSoonSub && aotmData.comingSoonSub) {
+        comingSoonSub.textContent = aotmData.comingSoonSub;
     }
 
     const tile1LangToggle = document.getElementById('tile-1-lang-toggle');
@@ -3950,44 +4002,7 @@ function updateAotmDisplay(lang) {
         });
     }
 
-    // Modal elements
-    const modalTitle = document.getElementById('aotm-modal-title');
-    if (modalTitle) modalTitle.textContent = aotmData.title;
-
-    const modalDesc = document.getElementById('aotm-modal-desc');
-    if (modalDesc) modalDesc.innerHTML = aotmData.desc;
-
-    const modalVideoThumb = document.getElementById('aotm-modal-video-thumb');
-    if (modalVideoThumb) {
-        modalVideoThumb.src = `https://img.youtube.com/vi/${aotmData.videoId}/hqdefault.jpg`;
-        modalVideoThumb.alt = aotmData.videoTitle;
-    }
-
-    const modalVideoLink = document.getElementById('aotm-modal-video-link');
-    if (modalVideoLink) modalVideoLink.href = aotmData.videoUrl;
-
-    const modalTemplateBtn = document.getElementById('aotm-modal-template-btn');
-    if (modalTemplateBtn) {
-        modalTemplateBtn.href = aotmData.templateUrl;
-        modalTemplateBtn.textContent = aotmData.btnText;
-    }
-
-    const modalSubmitBtn = document.getElementById('aotm-modal-submit-btn');
-    if (modalSubmitBtn) {
-        modalSubmitBtn.textContent = targetLang === 'hi' ? 'लिंक जमा करें' : 'Submit Link';
-    }
-
-    const modalBtnEn = document.getElementById('aotm-modal-lang-en');
-    const modalBtnHi = document.getElementById('aotm-modal-lang-hi');
-    if (modalBtnEn && modalBtnHi) {
-        if (targetLang === 'hi') {
-            modalBtnEn.classList.remove('active');
-            modalBtnHi.classList.add('active');
-        } else {
-            modalBtnHi.classList.remove('active');
-            modalBtnEn.classList.add('active');
-        }
-    }
+    updateAotmModalDisplay(targetLang);
 
     // Legacy fallbacks
     const titleEl = document.getElementById('aotm-title');
@@ -3998,7 +4013,7 @@ function updateAotmDisplay(lang) {
 
     const templateBtn = document.getElementById('explore-activity-btn');
     if (templateBtn) {
-        templateBtn.href = aotmData.templateUrl;
+        templateBtn.href = aotmData.templateUrl || '#';
         templateBtn.textContent = aotmData.btnText;
     }
 }
