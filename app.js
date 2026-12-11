@@ -192,16 +192,12 @@ const MONTH_TRANSLATION_MAP = {
 
 const MONTHLY_ACTIVITIES = {
     en: {
-        comingSoon: true,
-        title: "Coming Soon ✨",
-        tileDesc: "Our next Activity of the Month is on its way! Stay tuned for a brand-new Adobe Express creative challenge.",
-        desc: "<p style=\"margin: 0 0 0.25rem 0; line-height: 1.45;\">Our next Activity of the Month is on its way! Stay tuned for a brand-new creative challenge built on Adobe Express.</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.82rem; margin-top: 0.35rem;\">Imagine. Create. Express your story!</div>",
-        comingSoonPill: "COMING SOON",
-        comingSoonSub: "New Monthly Challenge",
-        comingSoonHeading: "New Monthly Activity Coming Soon!",
-        comingSoonSubtext: "We are preparing an exciting new Adobe Express activity for this month. Check back soon or explore ICT, DCAIS, and Kaushal Bodh activities in the meantime.",
-        closeBtnText: "Got it",
-        templateUrl: "",
+        comingSoon: false,
+        title: "One Year One Word",
+        tileDesc: "One Word, One Feeling – My Year in a Word! Choose one word that best describes your year and turn it into a creative Adobe Express design.",
+        desc: "<p style=\"margin: 0 0 0.45rem 0; font-weight: 700; color: #111827;\">One Word, One Feeling – My Year in a Word!</p><p style=\"margin: 0 0 0.45rem 0; line-height: 1.42;\">If you had to describe this year using just one word, what would it be? Happy, grateful, exciting, inspiring, adventurous, or something completely different?</p><p style=\"margin: 0 0 0.45rem 0; line-height: 1.42;\">Think about the moments, experiences, achievements, and memories that made this year special. Choose one word that best describes how you felt this year and express why you chose it.</p><p style=\"margin: 0 0 0.5rem 0; line-height: 1.42;\">Now, follow the tutorial to turn your chosen word into a creative and meaningful creative using Adobe Express.</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.84rem;\">One Year. One Word. Endless Creativity. Express Your Feeling!</div>",
+        templateUrl: "https://new.express.adobe.com/design/template/urn:aaid:sc:VA6C2:4578130d-2832-5a31-b822-208b7d153abe?category=text&entryPoint=template&taskID=logo",
+        submitUrl: "https://docs.google.com/forms/d/e/1FAIpQLScu7n1TAs4qke7E8vrL-iyzpVzewa9ChQkpMB9wpOyv2cpbAQ/viewform",
         videoUrl: "",
         videoId: "",
         videoTitle: "Tutorial",
@@ -210,16 +206,12 @@ const MONTHLY_ACTIVITIES = {
         watchBtnText: "▶ Watch"
     },
     hi: {
-        comingSoon: true,
-        title: "जल्द आ रहा है ✨",
-        tileDesc: "महीने की अगली गतिविधि जल्द ही आ रही है! Adobe Express पर एक नई रचनात्मक चुनौती के लिए जुड़े रहें।",
-        desc: "<p style=\"margin: 0 0 0.25rem 0; line-height: 1.45;\">महीने की अगली गतिविधि जल्द ही आ रही है! Adobe Express पर बनी एक नई रचनात्मक चुनौती के लिए जुड़े रहें।</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.82rem; margin-top: 0.35rem;\">कल्पना करें। रचना करें। अपनी कहानी को रचनात्मक रंगों में सजाएँ!</div>",
-        comingSoonPill: "जल्द आ रहा है",
-        comingSoonSub: "नई मासिक गतिविधि",
-        comingSoonHeading: "नई मासिक गतिविधि जल्द आ रही है!",
-        comingSoonSubtext: "हम इस महीने के लिए Adobe Express पर एक नई और रोचक गतिविधि तैयार कर रहे हैं। तब तक आप ICT, DCAIS और कौशल बोध गतिविधियाँ देख सकते हैं।",
-        closeBtnText: "ठीक है",
-        templateUrl: "",
+        comingSoon: false,
+        title: "एक साल, एक शब्द",
+        tileDesc: "एक शब्द, एक भावना – एक शब्द में मेरा साल! ऐसा एक शब्द चुनें जो आपके इस साल को सबसे बेहतर दर्शाता हो और Adobe Express से उसे रचनात्मक रूप दें।",
+        desc: "<p style=\"margin: 0 0 0.45rem 0; font-weight: 700; color: #111827;\">एक शब्द, एक भावना – एक शब्द में मेरा साल!</p><p style=\"margin: 0 0 0.45rem 0; line-height: 1.42;\">अगर आपको इस साल का वर्णन केवल एक शब्द में करना हो, तो वह शब्द क्या होगा? खुश, आभारी, रोमांचक, प्रेरणादायक, साहसिक, या कुछ बिल्कुल अलग?</p><p style=\"margin: 0 0 0.45rem 0; line-height: 1.42;\">उन पलों, अनुभवों, उपलब्धियों और यादों के बारे में सोचें जिन्होंने इस साल को खास बनाया। एक ऐसा शब्द चुनें जो सबसे अच्छी तरह बताता हो कि आपने इस साल कैसा महसूस किया और यह भी व्यक्त करें कि आपने वह शब्द क्यों चुना।</p><p style=\"margin: 0 0 0.5rem 0; line-height: 1.42;\">अब ट्यूटोरियल का पालन करें और Adobe Express की मदद से अपने चुने हुए शब्द को एक रचनात्मक और अर्थपूर्ण डिज़ाइन में बदलें।</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.84rem;\">एक साल। एक शब्द। असीम रचनात्मकता। अपनी भावना व्यक्त करें!</div>",
+        templateUrl: "https://new.express.adobe.com/design/template/urn:aaid:sc:VA6C2:4578130d-2832-5a31-b822-208b7d153abe?category=text&entryPoint=template&taskID=logo",
+        submitUrl: "https://docs.google.com/forms/d/e/1FAIpQLScu7n1TAs4qke7E8vrL-iyzpVzewa9ChQkpMB9wpOyv2cpbAQ/viewform",
         videoUrl: "",
         videoId: "",
         videoTitle: "ट्यूटोरियल",
@@ -234,9 +226,9 @@ const translations = {
         welcomeTitle: "Welcome to AIM",
         welcomeDesc: "AIM is a creative learning space for students in India. Every week you get fresh activities built on Adobe Express. Design posters, generate images, create videos, and build things that are yours.",
         activityOfMonthTag: "Activity of the Month",
-        activityOfMonthTitle: "Coming Soon ✨",
-        independenceTitle: "Coming Soon ✨",
-        independenceDesc: "Our next Activity of the Month is on its way! Stay tuned for a brand-new Adobe Express creative challenge.",
+        activityOfMonthTitle: "One Year One Word",
+        independenceTitle: "One Year One Word",
+        independenceDesc: "One Word, One Feeling – My Year in a Word! Choose one word that best describes your year and turn it into a creative Adobe Express design.",
         englishTab: "English",
         hindiTab: "Hindi",
         exploreActivityBtn: "Activity Template",
@@ -381,9 +373,9 @@ const translations = {
         welcomeTitle: "AIM में आपका स्वागत है",
         welcomeDesc: "AIM भारत में छात्रों के लिए एक रचनात्मक शिक्षण स्थल है। हर हफ्ते आपको Adobe Express पर बनी नई गतिविधियाँ मिलती हैं। पोस्टर डिज़ाइन करें, इमेजेस जनरेट करें, वीडियो बनाएँ, और अपनी चीज़ें बनाएँ।",
         activityOfMonthTag: "महीने की गतिविधि",
-        activityOfMonthTitle: "जल्द आ रहा है ✨",
-        independenceTitle: "जल्द आ रहा है ✨",
-        independenceDesc: "महीने की अगली गतिविधि जल्द ही आ रही है! Adobe Express पर एक नई रचनात्मक चुनौती के लिए जुड़े रहें।",
+        activityOfMonthTitle: "एक साल, एक शब्द",
+        independenceTitle: "एक साल, एक शब्द",
+        independenceDesc: "एक शब्द, एक भावना – एक शब्द में मेरा साल! ऐसा एक शब्द चुनें जो आपके इस साल को सबसे बेहतर दर्शाता हो और Adobe Express से उसे रचनात्मक रूप दें।",
         englishTab: "English",
         hindiTab: "Hindi",
         exploreActivityBtn: "गतिविधि टेम्पलेट",
@@ -3909,10 +3901,11 @@ function updateAotmModalDisplay(lang) {
     const tutorialCard = document.getElementById('aotm-modal-tutorial-card');
     const modalActions = document.getElementById('aotm-modal-actions');
     const modalDisclaimer = document.getElementById('aotm-modal-disclaimer');
+    const hasVideo = Boolean(aotmData.videoUrl && aotmData.videoId);
 
     if (comingSoonBox) comingSoonBox.classList.toggle('hidden', !isComingSoon);
     if (comingSoonActions) comingSoonActions.classList.toggle('hidden', !isComingSoon);
-    if (tutorialCard) tutorialCard.classList.toggle('hidden', isComingSoon);
+    if (tutorialCard) tutorialCard.classList.toggle('hidden', isComingSoon || !hasVideo);
     if (modalActions) modalActions.classList.toggle('hidden', isComingSoon);
     if (modalDisclaimer) modalDisclaimer.classList.toggle('hidden', isComingSoon);
 
@@ -3924,16 +3917,18 @@ function updateAotmModalDisplay(lang) {
         const closeBoxBtn = document.getElementById('aotm-coming-soon-close-btn');
         if (closeBoxBtn) closeBoxBtn.textContent = aotmData.closeBtnText || 'Got it';
     } else {
-        const labelEl = document.getElementById('aotm-modal-tutorial-label');
-        if (labelEl) labelEl.textContent = targetLang === 'hi' ? '🎬 ट्यूटोरियल वीडियो' : '🎬 Step-by-Step Tutorial';
+        if (hasVideo) {
+            const labelEl = document.getElementById('aotm-modal-tutorial-label');
+            if (labelEl) labelEl.textContent = targetLang === 'hi' ? '🎬 ट्यूटोरियल वीडियो' : '🎬 Step-by-Step Tutorial';
 
-        const videoLink = document.getElementById('aotm-modal-video-link');
-        if (videoLink) videoLink.href = aotmData.videoUrl || '#';
+            const videoLink = document.getElementById('aotm-modal-video-link');
+            if (videoLink) videoLink.href = aotmData.videoUrl;
 
-        const videoThumb = document.getElementById('aotm-modal-video-thumb');
-        if (videoThumb && aotmData.videoId) {
-            videoThumb.src = `https://img.youtube.com/vi/${aotmData.videoId}/hqdefault.jpg`;
-            videoThumb.alt = aotmData.videoTitle;
+            const videoThumb = document.getElementById('aotm-modal-video-thumb');
+            if (videoThumb) {
+                videoThumb.src = `https://img.youtube.com/vi/${aotmData.videoId}/hqdefault.jpg`;
+                videoThumb.alt = aotmData.videoTitle;
+            }
         }
 
         const templateBtn = document.getElementById('aotm-modal-template-btn');
@@ -3944,6 +3939,7 @@ function updateAotmModalDisplay(lang) {
 
         const submitBtn = document.getElementById('aotm-modal-submit-btn');
         if (submitBtn) {
+            if (aotmData.submitUrl) submitBtn.href = aotmData.submitUrl;
             submitBtn.textContent = targetLang === 'hi' ? 'लिंक जमा करें' : 'Submit Link';
         }
     }
