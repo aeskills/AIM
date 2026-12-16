@@ -524,6 +524,12 @@ const translations = {
  * @returns {Promise<void>}
  */
 async function init() {
+    // Redirect hash fallback #/AOTM directly to /AOTM page
+    if (window.location.hash && window.location.hash.toLowerCase() === '#/aotm') {
+        window.location.replace('AOTM/');
+        return;
+    }
+
     // Disable automatic browser scroll restoration on reload
     if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
@@ -538,9 +544,30 @@ async function init() {
     hydrateFromPrecompiledData();
     
     detectMode();
+    try {
+        const savedLang = localStorage.getItem('aim_preferred_lang');
+        if (savedLang === 'hi' || savedLang === 'en') {
+            state.language = savedLang;
+            state.aotmLanguage = savedLang;
+        }
+    } catch (e) {}
+
     setupEventListeners();
     // Render Homepage (step-welcome) IMMEDIATELY so visitors never see an inner step
     render();
+
+    // Handle deep-link hashes from /AOTM navbar (#ict, #dcais, #kaushal)
+    const initialHash = (window.location.hash || '').toLowerCase();
+    if (initialHash === '#ict') {
+        const modal = document.getElementById('ict-lang-modal');
+        if (modal) modal.classList.remove('hidden');
+    } else if (initialHash === '#dcais') {
+        const modal = document.getElementById('dcais-lang-modal');
+        if (modal) modal.classList.remove('hidden');
+    } else if (initialHash === '#kaushal') {
+        const tileKaushal = document.getElementById('tile-kaushal');
+        if (tileKaushal) tileKaushal.click();
+    }
     
     await loadDefaultExcel();
 }
@@ -670,6 +697,7 @@ function setupEventListeners() {
             trackEvent('change_language', { language: 'en' });
             state.language = 'en';
             state.aotmLanguage = 'en';
+            try { localStorage.setItem('aim_preferred_lang', 'en'); } catch (e) {}
             render();
         });
     }
@@ -680,6 +708,7 @@ function setupEventListeners() {
             trackEvent('change_language', { language: 'hi' });
             state.language = 'hi';
             state.aotmLanguage = 'hi';
+            try { localStorage.setItem('aim_preferred_lang', 'hi'); } catch (e) {}
             render();
         });
     }
@@ -1026,9 +1055,9 @@ function setupEventListeners() {
 
     const navItemAotm = document.getElementById('nav-item-aotm');
     if (navItemAotm) {
-        navItemAotm.addEventListener('click', (e) => {
-            e.preventDefault();
-            openAotmModal(tile1Lang);
+        navItemAotm.addEventListener('click', () => {
+            // Direct navigation to /AOTM page via href="AOTM/"
+            trackEvent('open_aotm_archive', { source: 'navbar' });
         });
     }
 
@@ -3942,6 +3971,13 @@ function updateAotmModalDisplay(lang) {
             if (aotmData.submitUrl) submitBtn.href = aotmData.submitUrl;
             submitBtn.textContent = targetLang === 'hi' ? 'लिंक जमा करें' : 'Submit Link';
         }
+    }
+
+    const archiveLink = document.getElementById('aotm-modal-archive-link');
+    if (archiveLink) {
+        archiveLink.textContent = targetLang === 'hi'
+            ? 'सभी वर्तमान और पिछली मासिक गतिविधियाँ देखें (/AOTM) →'
+            : 'View all past & current Activity of the Month (/AOTM) →';
     }
 
     const btnEn = document.getElementById('aotm-modal-lang-en');

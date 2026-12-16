@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4D2C4DPM4D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4D2C4DPM4D', {
+    send_page_view: false,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity of the Month - AIM</title>
+    <meta name="description" content="Explore the current and past Activity of the Month challenges on AIM - Activity Implementation Plan, complete with upload dates, removal dates, and Adobe Express templates.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=3.3">
+    <script src="aotm.js?v=1.0" defer></script>
+</head>
+<body class="aotm-archive-page">
+    <header class="app-header">
+        <div class="header-container">
+            <a href="../" class="logo-group" id="header-logo" aria-label="AIM - Activity Implementation Plan Home">
+                <span class="logo-icon-box">AIM</span>
+                <span class="logo-text-solid">Activity Implementation Plan</span>
+            </a>
+
+            <nav class="ae-header-nav" id="ae-header-nav" aria-label="Main Navigation">
+                <a href="../" class="ae-nav-link" id="nav-item-home">Home</a>
+                <a href="./" class="ae-nav-link active" id="nav-item-aotm" aria-current="page">Activity of the Month</a>
+                <a href="../#ict" class="ae-nav-link" id="nav-item-ict">ICT Activities</a>
+                <a href="../#dcais" class="ae-nav-link" id="nav-item-dcais">DCAIS</a>
+                <a href="../#kaushal" class="ae-nav-link" id="nav-item-kaushal">Kaushal Bodh</a>
+            </nav>
+
+            <div class="header-right">
+                <div class="welcome-lang-toggle" id="global-lang-toggle">
+                    <span style="font-size: 0.85rem; margin-right: 0.15rem; margin-left: 0.15rem;">🌐</span>
+                    <button type="button" id="lang-toggle-en" class="lang-toggle-btn active-lang">English</button>
+                    <button type="button" id="lang-toggle-hi" class="lang-toggle-btn">हिंदी</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main aotm-page-main" id="main-content">
+        <div class="aotm-page-wrapper">
+            <div class="aotm-page-topbar">
+                <a href="../" class="back-link" id="aotm-back-home-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    <span id="aotm-back-home-label">Back to Home</span>
+                </a>
+                <div class="aotm-summary-pills" id="aotm-summary-pills">
+                    <span class="aotm-summary-pill is-live-pill">
+                        <span class="aotm-red-blink-dot" aria-hidden="true"></span>
+                        <span id="aotm-live-count-label">1 Present Activity</span>
+                    </span>
+                    <span class="aotm-summary-pill" id="aotm-total-count-label">7 Total Activities</span>
+                </div>
+            </div>
+
+            <div class="ae-hero-block aotm-page-hero">
+                <h1 class="ae-hero-title" id="aotm-page-title">Activity of the Month</h1>
+                <p class="ae-hero-desc" id="aotm-page-subtitle">Explore the live Activity of the Month along with every previously featured monthly Adobe Express challenge, including upload and removal dates.</p>
+            </div>
+
+            <div class="aotm-filter-bar" role="tablist" aria-label="Filter monthly activities">
+                <button type="button" class="aotm-filter-btn active" data-filter="all" id="filter-all-btn" role="tab" aria-selected="true">All (7)</button>
+                <button type="button" class="aotm-filter-btn" data-filter="current" id="filter-current-btn" role="tab" aria-selected="false">
+                    <span class="aotm-red-blink-dot" aria-hidden="true"></span>
+                    <span id="filter-current-text">Current (1)</span>
+                </button>
+                <button type="button" class="aotm-filter-btn" data-filter="archived" id="filter-archived-btn" role="tab" aria-selected="false">Previous (6)</button>
+            </div>
+
+            <section class="aotm-archive-grid" id="aotm-archive-grid" aria-live="polite">
+                <!-- Populated dynamically by aotm.js -->
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <p id="aotm-footer-text">&copy; 2026 AIM - Activity Implementation Plan. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
