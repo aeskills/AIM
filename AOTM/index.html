@@ -20,24 +20,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=3.3">
+    <link rel="stylesheet" href="../styles.css?v=3.4">
     <script src="aotm.js?v=1.0" defer></script>
 </head>
 <body class="aotm-archive-page">
     <header class="app-header">
         <div class="header-container">
-            <a href="../" class="logo-group" id="header-logo" aria-label="AIM - Activity Implementation Plan Home">
+            <div class="logo-group aotm-brand-static" id="header-logo">
                 <span class="logo-icon-box">AIM</span>
                 <span class="logo-text-solid">Activity Implementation Plan</span>
-            </a>
-
-            <nav class="ae-header-nav" id="ae-header-nav" aria-label="Main Navigation">
-                <a href="../" class="ae-nav-link" id="nav-item-home">Home</a>
-                <a href="./" class="ae-nav-link active" id="nav-item-aotm" aria-current="page">Activity of the Month</a>
-                <a href="../#ict" class="ae-nav-link" id="nav-item-ict">ICT Activities</a>
-                <a href="../#dcais" class="ae-nav-link" id="nav-item-dcais">DCAIS</a>
-                <a href="../#kaushal" class="ae-nav-link" id="nav-item-kaushal">Kaushal Bodh</a>
-            </nav>
+            </div>
 
             <div class="header-right">
                 <div class="welcome-lang-toggle" id="global-lang-toggle">
@@ -51,11 +43,7 @@
 
     <main class="app-main aotm-page-main" id="main-content">
         <div class="aotm-page-wrapper">
-            <div class="aotm-page-topbar">
-                <a href="../" class="back-link" id="aotm-back-home-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                    <span id="aotm-back-home-label">Back to Home</span>
-                </a>
+            <div class="aotm-page-topbar aotm-page-topbar-end">
                 <div class="aotm-summary-pills" id="aotm-summary-pills">
                     <span class="aotm-summary-pill is-live-pill">
                         <span class="aotm-red-blink-dot" aria-hidden="true"></span>

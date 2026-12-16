@@ -4050,6 +4050,15 @@ html[lang="hi"] .month-search-input {
     flex-wrap: wrap;
 }
 
+.aotm-page-topbar-end {
+    justify-content: flex-end;
+}
+
+.aotm-brand-static {
+    cursor: default;
+    user-select: none;
+}
+
 .aotm-summary-pills {
     display: flex;
     align-items: center;

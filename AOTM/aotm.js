@@ -243,7 +243,6 @@ function renderAotmPage() {
 
     setElText('aotm-page-title', copy.pageTitle);
     setElText('aotm-page-subtitle', copy.pageSubtitle);
-    setElText('aotm-back-home-label', copy.backHome);
     setElText('aotm-live-count-label', copy.liveCount);
     setElText('aotm-total-count-label', copy.totalCount);
     setElText('filter-all-btn', copy.filterAll);
