@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4D2C4DPM4D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4D2C4DPM4D', {
+    send_page_view: false,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAV X Adobe Express for Education</title>
+    <meta name="description" content="DAV X Adobe Express for Education — Empowering DAV's academic community across India with next-gen digital creativity, student AI activities, and educator training.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dav.css?v=1.0">
+    <script src="dav.js?v=1.0" defer></script>
+</head>
+<body>
+    <!-- Ambient Backdrop -->
+    <div class="dav-ambient-bg" aria-hidden="true"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="dav-header">
+        <div class="dav-header-inner">
+            <a href="./" class="dav-brand" aria-label="DAV X Adobe Express for Education">
+                <span class="dav-brand-mark" aria-hidden="true">DAV</span>
+                <span class="dav-brand-text">
+                    <strong>DAV</strong> <span class="dav-brand-x">X</span> Adobe Express for Education
+                </span>
+            </a>
+
+            <div class="dav-header-actions">
+                <a href="https://www.youtube.com/@createjoyhappiness" target="_blank" rel="noopener noreferrer" class="dav-yt-nav-btn">
+                    <span class="dav-yt-icon" aria-hidden="true">▶</span>
+                    <span>YouTube Tutorials</span>
+                </a>
+
+                <div class="dav-role-switcher" role="tablist" aria-label="Switch Portal View">
+                    <button type="button" class="dav-role-btn active" id="role-btn-student" data-role="student" role="tab" aria-selected="true">
+                        <span aria-hidden="true">🎓</span> Student
+                    </button>
+                    <button type="button" class="dav-role-btn" id="role-btn-educator" data-role="educator" role="tab" aria-selected="false">
+                        <span aria-hidden="true">👩‍🏫</span> Educator
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dav-main">
+        <!-- ===============================================================
+             STUDENT PORTAL VIEW
+             =============================================================== -->
+        <div id="view-student" class="dav-view-panel">
+            <!-- Hero Section -->
+            <section class="dav-hero-card">
+                <div class="dav-hero-content">
+                    <span class="dav-pill-badge">🎓 FOR STUDENTS</span>
+                    <h1 class="dav-hero-title">DAV <span class="dav-accent-x">X</span> Adobe Express for Education</h1>
+                    <p class="dav-hero-subtitle">Empowering DAV's academic community across India with next-gen digital creativity.</p>
+                    <div class="dav-hero-ctas">
+                        <button type="button" class="dav-btn dav-btn-primary" id="scroll-to-activities-btn">
+                            <span aria-hidden="true">✨</span> Student Activities
+                        </button>
+                        <a href="https://new.express.adobe.com/" target="_blank" rel="noopener noreferrer" class="dav-hero-text-link">
+                            Login to Adobe Express →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="dav-hero-visual" aria-hidden="true">
+                    <div class="dav-network-card">
+                        <div class="dav-orbit-ring dav-orbit-1"></div>
+                        <div class="dav-orbit-ring dav-orbit-2"></div>
+                        <div class="dav-emblem-core">
+                            <span class="dav-emblem-crest">DAV</span>
+                            <span class="dav-emblem-sub">DIGITAL STUDIO</span>
+                        </div>
+                        <div class="dav-zone-pin dav-pin-north">
+                            <span class="dav-pin-dot"></span>
+                            <div><strong>North &amp; NCR</strong><small>28.61° N, 77.20° E</small></div>
+                        </div>
+                        <div class="dav-zone-pin dav-pin-west">
+                            <span class="dav-pin-dot"></span>
+                            <div><strong>Pan-India Schools</strong><small>900+ Campuses</small></div>
+                        </div>
+                        <div class="dav-network-footer">
+                            <span class="dav-live-dot"></span>
+                            <span>DAV CMC • PAN-INDIA NETWORK</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How to Login -->
+            <section class="dav-section-block">
+                <div class="dav-section-head">
+                    <span class="dav-pill-badge">STEP-BY-STEP GUIDE</span>
+                    <h2 class="dav-section-title">How to Login</h2>
+                </div>
+
+                <div class="dav-two-col-card">
+                    <div class="dav-video-mock-card" id="student-login-video-trigger" role="button" tabindex="0" aria-label="Watch How to Login to Adobe Express guide">
+                        <div class="dav-video-mock-inner">
+                            <div class="dav-video-mock-left">
+                                <span class="dav-mock-tag">🎓 FOR STUDENTS</span>
+                                <h3>How to Login<br><span>Adobe Express</span></h3>
+                                <p>Fast login guide for beginners</p>
+                                <ul>
+                                    <li><span>1</span> Get your Student ID &amp; Password</li>
+                                    <li><span>2</span> Open Adobe Express &amp; tap Sign In</li>
+                                    <li><span>3</span> Choose School Account &amp; create!</li>
+                                </ul>
+                            </div>
+                            <div class="dav-video-mock-preview">
+                                <div class="dav-mini-browser">
+                                    <div class="dav-mini-dots"><span></span><span></span><span></span></div>
+                                    <div class="dav-mini-form">
+                                        <strong>Sign in to Adobe Express</strong>
+                                        <div class="dav-mini-input">student@davschool.org</div>
+                                        <div class="dav-mini-btn">Continue with School ID</div>
+                                    </div>
+                                </div>
+                                <span class="dav-duration-badge">2 MIN<br>Quick Guide</span>
+                            </div>
+                        </div>
+                        <div class="dav-play-overlay" aria-hidden="true">
+                            <span class="dav-play-circle">▶</span>
+                        </div>
+                    </div>
+
+                    <div class="dav-guide-copy">
+                        <h3>Sign in to Adobe Express in under two minutes using your school Student ID.</h3>
+                        <p>Watch this quick walkthrough to see how to sign in to Adobe Express on your school computer, Chromebook, tablet, or phone. Get your official Adobe Express Student ID and password from your School Teacher.</p>
+                        <a href="https://new.express.adobe.com/" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-primary">
+                            Go to Adobe Express Login ↗
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Activities & Certificate Section -->
+            <section class="dav-section-block" id="student-activities">
+                <div class="dav-section-head">
+                    <span class="dav-pill-badge">🏆 STUDENT ACTIVITIES</span>
+                    <h2 class="dav-cert-headline">Earn Your <span>Participation Certificate</span></h2>
+                    <p class="dav-cert-subcopy">Hello, young creators of DAV! Complete all three Adobe Express activities, add each creation link in its activity box, and submit to download your certificate.</p>
+                    <div class="dav-deadline-pill">
+                        <span class="dav-blink-dot" aria-hidden="true"></span>
+                        <span>📅 Deadline: 15 January</span>
+                    </div>
+                </div>
+
+                <!-- Student Details Card -->
+                <div class="dav-card dav-details-card">
+                    <div class="dav-card-title-row">
+                        <span class="dav-step-dot" aria-hidden="true">●</span>
+                        <div>
+                            <h3>DAV X Adobe Express for Education — Student Details</h3>
+                            <p>Enter your details carefully — your name and school will be printed on your completion certificate.</p>
+                        </div>
+                    </div>
+
+                    <div class="dav-form-grid">
+                        <div class="dav-field">
+                            <label for="student-name">Name of the Student <span>*</span></label>
+                            <input type="text" id="student-name" placeholder="Enter your full name (for certificate)" autocomplete="name" required>
+                        </div>
+                        <div class="dav-field">
+                            <label for="student-school">Name of the School <span>*</span></label>
+                            <input type="text" id="student-school" placeholder="e.g. DAV Public School, Sector 14" required>
+                        </div>
+                        <div class="dav-field">
+                            <label for="student-grade">Grade / Class <span>*</span></label>
+                            <select id="student-grade" required>
+                                <option value="">Select Grade / Class...</option>
+                                <option value="Grade 3">Grade 3</option>
+                                <option value="Grade 4">Grade 4</option>
+                                <option value="Grade 5">Grade 5</option>
+                                <option value="Grade 6">Grade 6</option>
+                                <option value="Grade 7">Grade 7</option>
+                                <option value="Grade 8">Grade 8</option>
+                                <option value="Grade 9">Grade 9</option>
+                                <option value="Grade 10">Grade 10</option>
+                                <option value="Grade 11">Grade 11</option>
+                                <option value="Grade 12">Grade 12</option>
+                            </select>
+                        </div>
+                        <div class="dav-field">
+                            <label for="student-section">Section</label>
+                            <input type="text" id="student-section" placeholder="e.g. A, B, C (optional)">
+                        </div>
+                    </div>
+
+                    <label class="dav-consent-box" for="student-consent">
+                        <input type="checkbox" id="student-consent">
+                        <span>I agree that my name will be used for my completion certificate. <em>*</em></span>
+                    </label>
+                </div>
+
+                <!-- Activity 1: Generate an Image -->
+                <article class="dav-card dav-activity-card" id="activity-1-card">
+                    <div class="dav-activity-grid">
+                        <div class="dav-activity-left">
+                            <div class="dav-activity-heading">
+                                <span class="dav-num-badge">1</span>
+                                <h3>Activity 1: Generate an Image of Your DAV World</h3>
+                            </div>
+                            <div class="dav-skills-row">
+                                <span class="dav-skills-label">Skills in focus:</span>
+                                <span class="dav-skill-pill">Imagination</span>
+                                <span class="dav-skill-pill">Prompt writing</span>
+                                <span class="dav-skill-pill">Observation</span>
+                                <span class="dav-skill-pill">Visual design</span>
+                            </div>
+                            <p class="dav-activity-desc">Think of a moment, celebration, or dream campus scene at DAV that inspires you. Go to the Adobe Express homepage and click <strong>Generate Image</strong>. Describe your picture in words: who or what is in it, where it is, and what style you want. Not happy with the result? Add more details and try again!</p>
+
+                            <div class="dav-prompts-header">Prompt ideas from DAV (pick one or write your own):</div>
+                            <div class="dav-prompts-list">
+                                <div class="dav-prompt-item">
+                                    <span class="dav-prompt-num">1</span>
+                                    <p><strong>DAV Science Exhibition:</strong> Curious Indian school students showcasing a solar-powered model and glowing planets inside a sunlit school auditorium, vibrant 3D illustration style.</p>
+                                    <button type="button" class="dav-copy-btn" data-copy="Curious Indian school students showcasing a solar-powered model and glowing planets inside a sunlit school auditorium, vibrant 3D illustration style.">📋 Copy</button>
+                                </div>
+                                <div class="dav-prompt-item">
+                                    <span class="dav-prompt-num">2</span>
+                                    <p><strong>Green Campus Morning:</strong> A joyful DAV school courtyard filled with neem trees, butterflies, students planting saplings in morning golden sunlight, soft watercolour style.</p>
+                                    <button type="button" class="dav-copy-btn" data-copy="A joyful DAV school courtyard filled with neem trees, butterflies, students planting saplings in morning golden sunlight, soft watercolour style.">📋 Copy</button>
+                                </div>
+                                <div class="dav-prompt-item">
+                                    <span class="dav-prompt-num">3</span>
+                                    <p><strong>Library of Dreams:</strong> A magical library where colourful books float open with glowing stars, rockets, and paintbrushes above reading tables, warm storybook art style.</p>
+                                    <button type="button" class="dav-copy-btn" data-copy="A magical library where colourful books float open with glowing stars, rockets, and paintbrushes above reading tables, warm storybook art style.">📋 Copy</button>
+                                </div>
+                                <div class="dav-prompt-item">
+                                    <span class="dav-prompt-num">4</span>
+                                    <p><strong>Annual Sports Day:</strong> Students cheering along a sunny running track with colourful flags, trophies, and confetti under a bright blue sky, crisp vector illustration style.</p>
+                                    <button type="button" class="dav-copy-btn" data-copy="Students cheering along a sunny running track with colourful flags, trophies, and confetti under a bright blue sky, crisp vector illustration style.">📋 Copy</button>
+                                </div>
+                            </div>
+
+                            <div class="dav-activity-cta-row">
+                                <a href="https://new.express.adobe.com/features/text-to-image" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-primary">
+                                    Generate Your Image on Adobe Express ↗
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="dav-activity-right">
+                            <div class="dav-demo-frame">
+                                <span class="dav-demo-chip">🖼️ 4-Image Demo Collage</span>
+                                <div class="dav-demo-img-wrap dav-zoomable" data-zoom-src="assets/dav_activity1_collage.jpg" data-zoom-caption="Activity 1 Demo Collage — AI Generated Scenes">
+                                    <img src="assets/dav_activity1_collage.jpg" alt="4-image AI generated demo collage for DAV students" loading="lazy">
+                                    <span class="dav-zoom-hint">🔍 Click to enlarge</span>
+                                </div>
+                                <div class="dav-demo-caption">
+                                    <strong>Prompt used for this demo:</strong> A vibrant 4-scene collection showing sunny school life, science discovery, cultural celebration, and creative library learning in warm illustration tones.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dav-link-submit-box">
+                        <label for="activity-1-link">🖼️ Paste Your Activity 1: Generated Image Adobe Express Link <span>*</span></label>
+                        <div class="dav-link-input-row">
+                            <input type="url" id="activity-1-link" placeholder="https://new.express.adobe.com/...">
+                            <button type="button" class="dav-btn dav-btn-submit" data-activity-submit="1">Submit</button>
+                        </div>
+                        <div class="dav-link-status" id="activity-1-status"></div>
+                    </div>
+                </article>
+
+                <!-- Activity 2: Make a Comic Strip -->
+                <article class="dav-card dav-activity-card" id="activity-2-card">
+                    <div class="dav-activity-grid">
+                        <div class="dav-activity-left">
+                            <div class="dav-activity-heading">
+                                <span class="dav-num-badge">2</span>
+                                <h3>Activity 2: Make a Comic Strip</h3>
+                            </div>
+                            <div class="dav-skills-row">
+                                <span class="dav-skills-label">Skills in focus:</span>
+                                <span class="dav-skill-pill">Creative thinking</span>
+                                <span class="dav-skill-pill">Storytelling</span>
+                                <span class="dav-skill-pill">Visual communication</span>
+                                <span class="dav-skill-pill">Digital design</span>
+                            </div>
+                            <p class="dav-activity-desc">Imagine you are a comic book author! Think of a short story from your school life or values you learn at DAV and create your own characters. Then design your panels in Adobe Express with fun dialogues and bright scenes to bring your story to life.</p>
+
+                            <div class="dav-prompts-header">Story ideas from DAV (pick one or write your own):</div>
+                            <div class="dav-prompts-list">
+                                <div class="dav-prompt-item">
+                                    <span class="dav-prompt-num">1</span>
+                                    <p><strong>The Eco-Club Squad:</strong> Three DAV classmates notice lights left on in empty rooms and team up to turn their school into a zero-waste, energy-saving campus.</p>
+                                    <button type="button" class="dav-copy-btn" data-copy="Three DAV classmates notice lights left on in empty rooms and team up to turn their school into a zero-waste, energy-saving campus.">📋 Copy</button>
+                                </div>
+                                <div class="dav-prompt-item">
+                                    <span class="dav-prompt-num">2</span>
+                                    <p><strong>Kindness Wins the Day:</strong> A new student feels nervous before the morning assembly, and two classmates invite them to join the art club so everyone feels welcome.</p>
+                                    <button type="button" class="dav-copy-btn" data-copy="A new student feels nervous before the morning assembly, and two classmates invite them to join the art club so everyone feels welcome.">📋 Copy</button>
+                                </div>
+                                <div class="dav-prompt-item">
+                                    <span class="dav-prompt-num">3</span>
+                                    <p><strong>Science Fair Rescue:</strong> Minutes before judging begins, a robot wheel snaps—and the team uses creative problem-solving and teamwork to fix it just in time.</p>
+                                    <button type="button" class="dav-copy-btn" data-copy="Minutes before judging begins, a robot wheel snaps—and the team uses creative problem-solving and teamwork to fix it just in time.">📋 Copy</button>
+                                </div>
+                                <div class="dav-prompt-item">
+                                    <span class="dav-prompt-num">4</span>
+                                    <p><strong>Digital Safety Heroes:</strong> Students learn how to spot fake links and help younger grades build strong passwords and safe online habits.</p>
+                                    <button type="button" class="dav-copy-btn" data-copy="Students learn how to spot fake links and help younger grades build strong passwords and safe online habits.">📋 Copy</button>
+                                </div>
+                            </div>
+
+                            <div class="dav-activity-cta-row">
+                                <a href="https://new.express.adobe.com/" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-primary">
+                                    Make Your Comic Strip on Adobe Express ↗
+                                </a>
+                                <a href="https://www.youtube.com/@createjoyhappiness" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-outline">
+                                    ▶ Watch Video Tutorial
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="dav-activity-right">
+                            <div class="dav-demo-frame">
+                                <span class="dav-demo-chip">💬 Demo Creation</span>
+                                <div class="dav-demo-img-wrap dav-zoomable" data-zoom-src="assets/dav_activity2_comic.jpg" data-zoom-caption="Activity 2 Demo Comic Strip — The Idea Spark!">
+                                    <img src="assets/dav_activity2_comic.jpg" alt="4-panel demo comic strip created with Adobe Express" loading="lazy">
+                                    <span class="dav-zoom-hint">🔍 Click to enlarge</span>
+                                </div>
+                                <div class="dav-demo-caption">
+                                    <strong>Prompt used for this demo:</strong> A 4-panel student comic strip where classmates brainstorm an eco-club solar recycling project and celebrate together at school.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dav-link-submit-box">
+                        <label for="activity-2-link">💬 Paste Your Activity 2: Comic Strip Adobe Express Link <span>*</span></label>
+                        <div class="dav-link-input-row">
+                            <input type="url" id="activity-2-link" placeholder="https://new.express.adobe.com/...">
+                            <button type="button" class="dav-btn dav-btn-submit" data-activity-submit="2">Submit</button>
+                        </div>
+                        <div class="dav-link-status" id="activity-2-status"></div>
+                    </div>
+                </article>
+
+                <!-- Activity 3: Animate a Character -->
+                <article class="dav-card dav-activity-card" id="activity-3-card">
+                    <div class="dav-activity-grid">
+                        <div class="dav-activity-left">
+                            <div class="dav-activity-heading">
+                                <span class="dav-num-badge">3</span>
+                                <h3>Activity 3: Animate a Character</h3>
+                            </div>
+                            <div class="dav-skills-row">
+                                <span class="dav-skills-label">Skills in focus:</span>
+                                <span class="dav-skill-pill">Public speaking</span>
+                                <span class="dav-skill-pill">Scriptwriting</span>
+                                <span class="dav-skill-pill">Confidence</span>
+                                <span class="dav-skill-pill">Digital storytelling</span>
+                            </div>
+                            <p class="dav-activity-desc">Pick a cartoon character and give it your voice! Write a short script, record it in your own voice, and watch your character speak. Keep it under 30 seconds, and speak slowly and clearly.</p>
+
+                            <div class="dav-prompts-header">Script ideas from DAV (pick one or write your own):</div>
+                            <div class="dav-prompts-list">
+                                <div class="dav-prompt-item">
+                                    <span class="dav-prompt-num">1</span>
+                                    <p><strong>Save Water, Save Tomorrow:</strong> "Namaste friends! Every drop of water counts. Turn off the tap while brushing, carry a reusable bottle to school, and let's protect our rivers together!"</p>
+                                    <button type="button" class="dav-copy-btn" data-copy="Namaste friends! Every drop of water counts. Turn off the tap while brushing, carry a reusable bottle to school, and let's protect our rivers together!">📋 Copy</button>
+                                </div>
+                                <div class="dav-prompt-item">
+                                    <span class="dav-prompt-num">2</span>
+                                    <p><strong>Why I Love My School:</strong> "Hello everyone! At our DAV school, we learn science, art, music, and values side by side. What is your favourite memory from this year?"</p>
+                                    <button type="button" class="dav-copy-btn" data-copy="Hello everyone! At our DAV school, we learn science, art, music, and values side by side. What is your favourite memory from this year?">📋 Copy</button>
+                                </div>
+                                <div class="dav-prompt-item">
+                                    <span class="dav-prompt-num">3</span>
+                                    <p><strong>Plant One More Tree:</strong> "Hi! Did you know one single tree gives shade, clean air, and a home for birds? Let's each plant one sapling this week and watch it grow!"</p>
+                                    <button type="button" class="dav-copy-btn" data-copy="Hi! Did you know one single tree gives shade, clean air, and a home for birds? Let's each plant one sapling this week and watch it grow!">📋 Copy</button>
+                                </div>
+                                <div class="dav-prompt-item">
+                                    <span class="dav-prompt-num">4</span>
+                                    <p><strong>AI as a Creative Friend:</strong> "Greetings creators! Adobe Express helps us turn our ideas into posters and stories. Remember—technology shines brightest when guided by our kindness and curiosity!"</p>
+                                    <button type="button" class="dav-copy-btn" data-copy="Greetings creators! Adobe Express helps us turn our ideas into posters and stories. Remember—technology shines brightest when guided by our kindness and curiosity!">📋 Copy</button>
+                                </div>
+                            </div>
+
+                            <div class="dav-activity-cta-row">
+                                <a href="https://new.express.adobe.com/tools/animate-from-audio" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-primary">
+                                    Animate Your Character on Adobe Express ↗
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="dav-activity-right">
+                            <div class="dav-demo-frame">
+                                <span class="dav-demo-chip">🎬 Demo Preview</span>
+                                <div class="dav-demo-img-wrap dav-anim-preview" id="activity-3-demo-player">
+                                    <img src="assets/dav_activity3_character.jpg" alt="Animated student character preview in school courtyard">
+                                    <div class="dav-speech-bubble" id="demo-speech-bubble" aria-hidden="true">
+                                        "Namaste! Let's create something amazing today!"
+                                    </div>
+                                    <button type="button" class="dav-demo-play-bar" id="demo-speak-btn">
+                                        <span id="demo-speak-icon">▶</span>
+                                        <span id="demo-speak-label">Preview Voice Animation</span>
+                                    </button>
+                                </div>
+                                <div class="dav-demo-caption">
+                                    <strong>Script used for this demo:</strong> Save Water, Save Tomorrow (Script 1) — spoken clearly in under 30 seconds.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dav-link-submit-box">
+                        <label for="activity-3-link">🎙️ Paste Your Activity 3: Animated Character Adobe Express Link <span>*</span></label>
+                        <div class="dav-link-input-row">
+                            <input type="url" id="activity-3-link" placeholder="https://new.express.adobe.com/...">
+                            <button type="button" class="dav-btn dav-btn-submit" data-activity-submit="3">Submit</button>
+                        </div>
+                        <div class="dav-link-status" id="activity-3-status"></div>
+                    </div>
+
+                    <div class="dav-cert-action-footer">
+                        <div class="dav-cert-feedback" id="cert-validation-msg" role="alert"></div>
+                        <button type="button" class="dav-btn dav-btn-certificate" id="get-certificate-btn">
+                            <span aria-hidden="true">🏆</span> Get Certificate
+                        </button>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Visit AIM Banner -->
+            <div class="dav-aim-banner">
+                <div class="dav-aim-banner-left">
+                    <span class="dav-aim-star" aria-hidden="true">⭐</span>
+                    <div>
+                        <div class="dav-aim-top">
+                            <strong>To Explore more activities, Visit AIM</strong>
+                            <span class="dav-aim-tag">MORE STUDENT ACTIVITIES</span>
+                        </div>
+                        <p>AIM — Activity Implementation Plan Portal</p>
+                    </div>
+                </div>
+                <a href="../" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-aim">
+                    Click Here ↗
+                </a>
+            </div>
+        </div>
+
+        <!-- ===============================================================
+             EDUCATOR PORTAL VIEW
+             =============================================================== -->
+        <div id="view-educator" class="dav-view-panel hidden">
+            <!-- Educator Hero Card -->
+            <section class="dav-hero-card">
+                <div class="dav-hero-content">
+                    <span class="dav-pill-badge">👩‍🏫 FOR EDUCATORS</span>
+                    <h1 class="dav-hero-title">DAV <span class="dav-accent-x">X</span> Adobe Express for Education</h1>
+                    <p class="dav-hero-subtitle">Empowering DAV's academic community across India with next-gen digital creativity.</p>
+                    <div class="dav-hero-ctas">
+                        <a href="https://new.express.adobe.com/a/education" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-primary">
+                            <span aria-hidden="true">✍️</span> Sign Up
+                        </a>
+                        <a href="https://new.express.adobe.com/" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-outline">
+                            <span aria-hidden="true">🔑</span> Sign In
+                        </a>
+                    </div>
+                </div>
+
+                <div class="dav-hero-visual" aria-hidden="true">
+                    <div class="dav-network-card">
+                        <div class="dav-orbit-ring dav-orbit-1"></div>
+                        <div class="dav-orbit-ring dav-orbit-2"></div>
+                        <div class="dav-emblem-core">
+                            <span class="dav-emblem-crest">DAV</span>
+                            <span class="dav-emblem-sub">EDUCATOR HUB</span>
+                        </div>
+                        <div class="dav-zone-pin dav-pin-north">
+                            <span class="dav-pin-dot"></span>
+                            <div><strong>Faculty Empowerment</strong><small>Free K-12 Access</small></div>
+                        </div>
+                        <div class="dav-zone-pin dav-pin-west">
+                            <span class="dav-pin-dot"></span>
+                            <div><strong>CPD Certified</strong><small>Classroom Ready</small></div>
+                        </div>
+                        <div class="dav-network-footer">
+                            <span class="dav-live-dot"></span>
+                            <span>DAV CMC • EDUCATOR NETWORK</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How to Sign Up -->
+            <section class="dav-section-block">
+                <div class="dav-section-head">
+                    <span class="dav-pill-badge">FOR TEACHERS</span>
+                    <h2 class="dav-section-title">How to Sign Up</h2>
+                </div>
+
+                <div class="dav-two-col-card">
+                    <div class="dav-video-mock-card is-educator" id="educator-signup-video-trigger" role="button" tabindex="0" aria-label="Watch How to Sign Up for Adobe Express for Education">
+                        <div class="dav-video-mock-inner">
+                            <div class="dav-video-mock-left">
+                                <span class="dav-mock-tag">👩‍🏫 TEACHER TUTORIAL</span>
+                                <h3>How to Sign Up<br><span>Adobe Express</span></h3>
+                                <p>Step-by-step free educator registration</p>
+                                <ul>
+                                    <li><span>1</span> Click Sign Up (adobe.ly/free)</li>
+                                    <li><span>2</span> Register with your school email</li>
+                                    <li><span>3</span> Activate &amp; start creating for free</li>
+                                </ul>
+                            </div>
+                            <div class="dav-video-mock-preview">
+                                <div class="dav-mini-browser">
+                                    <div class="dav-mini-dots"><span></span><span></span><span></span></div>
+                                    <div class="dav-mini-form">
+                                        <strong>Educator Account Sign-Up</strong>
+                                        <div class="dav-mini-input">teacher@davschool.org</div>
+                                        <div class="dav-mini-btn">Activate Free Educator Plan</div>
+                                    </div>
+                                </div>
+                                <span class="dav-duration-badge">FREE<br>For Teachers</span>
+                            </div>
+                        </div>
+                        <div class="dav-play-overlay" aria-hidden="true">
+                            <span class="dav-play-circle">▶</span>
+                        </div>
+                    </div>
+
+                    <div class="dav-guide-copy">
+                        <h3>Watch how to sign up for your free Adobe Express for Education teacher account.</h3>
+                        <p>Follow this quick step-by-step guide to complete your educator sign-up with Adobe Express for Education. Learn how to register using your school email, activate your free account, and unlock ready-to-use classroom templates, lesson activities, and classroom-safe generative AI tools for DAV schools.</p>
+                        <div class="dav-educator-btn-row">
+                            <a href="https://new.express.adobe.com/a/education" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-primary">
+                                Register Free Educator Account ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teacher Training / CPD -->
+            <section class="dav-section-block">
+                <div class="dav-section-head">
+                    <span class="dav-pill-badge">PROFESSIONAL DEVELOPMENT</span>
+                    <h2 class="dav-section-title">Teacher Training / CPD</h2>
+                </div>
+
+                <div class="dav-two-col-card">
+                    <div class="dav-cpd-preview-frame">
+                        <img src="assets/dav_cpd_preview.jpg" alt="DAV Educator CPD Training Preview" loading="lazy">
+                        <span class="dav-cpd-overlay-tag">🎓 CPD Foundation Program</span>
+                    </div>
+
+                    <div class="dav-guide-copy">
+                        <h3>Elevate your teaching practice at DAV with structured, certified learning.</h3>
+                        <p>The CPD Foundation Program is a structured professional development course designed to help DAV educators bring digital creativity into their teaching through guided lessons, interactive assessments, and applied classroom projects.</p>
+                        <div class="dav-skills-row">
+                            <span class="dav-skill-pill">🏅 Official CPD Certification</span>
+                            <span class="dav-skill-pill">✨ Interactive Digital Pedagogy</span>
+                            <span class="dav-skill-pill">📜 CPD Certificate on Completion</span>
+                        </div>
+                        <a href="https://aeskills.github.io/CPD/" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-primary">
+                            Open CPD Portal ↗
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===============================================================
+             SHARED DOWNLOAD APP SECTION (Student & Educator)
+             =============================================================== -->
+        <section class="dav-card dav-download-card">
+            <div class="dav-download-left">
+                <span class="dav-pill-badge">✨ EMPOWERING DIGITAL CREATIVITY</span>
+                <h2>Create Beautiful Classroom Work With Adobe Express</h2>
+                <p>Adobe Express for Education gives students and teachers access to powerful generative AI tools, ready-to-use school presentation templates, poster designs, video editing features, and classroom worksheets. Download the app today and unleash your imagination.</p>
+                <div class="dav-store-btns">
+                    <a href="https://play.google.com/store/apps/details?id=com.adobe.spark.post" target="_blank" rel="noopener noreferrer" class="dav-store-btn">
+                        <span class="dav-store-icon" aria-hidden="true">▶</span>
+                        <span><small>GET IT ON</small><strong>Google Play</strong></span>
+                    </a>
+                    <a href="https://apps.apple.com/app/adobe-express-graphic-design/id1051937863" target="_blank" rel="noopener noreferrer" class="dav-store-btn">
+                        <span class="dav-store-icon" aria-hidden="true"></span>
+                        <span><small>DOWNLOAD ON THE</small><strong>App Store</strong></span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="dav-download-right">
+                <div class="dav-qr-panel">
+                    <div class="dav-qr-head">
+                        <strong>📱 Scan to Download App</strong>
+                        <span>Point your phone camera at a code to open the store.</span>
+                    </div>
+                    <div class="dav-qr-grid">
+                        <button type="button" class="dav-qr-card" data-qr-platform="android" aria-label="Enlarge Android QR Code">
+                            <div class="dav-qr-canvas-wrap" id="qr-android-container"></div>
+                            <span>▶ Android QR</span>
+                        </button>
+                        <button type="button" class="dav-qr-card" data-qr-platform="ios" aria-label="Enlarge iOS QR Code">
+                            <div class="dav-qr-canvas-wrap" id="qr-ios-container"></div>
+                            <span> iOS QR</span>
+                        </button>
+                    </div>
+                    <small class="dav-qr-hint">🔍 Tap a code to enlarge it</small>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="dav-footer">
+        <p>&copy; 2026 DAV X Adobe Express for Education. Built for DAV Students &amp; Educators.</p>
+    </footer>
+
+    <!-- ===================================================================
+         IMAGE 1: WELCOME YOUTUBE ADVERTISEMENT POPUP (Shown on Load/Reload)
+         =================================================================== -->
+    <div id="yt-welcome-modal" class="dav-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="yt-modal-heading">
+        <div class="dav-yt-modal-card">
+            <div class="dav-yt-modal-banner">
+                <span class="dav-yt-official-pill">
+                    <span class="dav-blink-dot" aria-hidden="true"></span>
+                    OFFICIAL YOUTUBE CHANNEL
+                </span>
+                <button type="button" class="dav-yt-close-btn" id="yt-modal-close-x" aria-label="Close YouTube popup">&times;</button>
+                <div class="dav-yt-channel-row">
+                    <div class="dav-yt-logo-box" aria-hidden="true">▶</div>
+                    <div>
+                        <strong>Create Joy Happiness</strong>
+                        <span>@createjoyhappiness</span>
+                    </div>
+                </div>
+            </div>
+            <div class="dav-yt-modal-body">
+                <h2 id="yt-modal-heading">Explore Adobe Express Independently!</h2>
+                <p>Subscribe to our YouTube channel for crisp Adobe Express tutorials, AI design tips, and live learning sessions for DAV students &amp; teachers.</p>
+                <div class="dav-yt-tags">
+                    <span>🎬 Quick Tutorials</span>
+                    <span>✨ AI Creativity Tips</span>
+                    <span>🚀 Live Sessions</span>
+                </div>
+                <a href="https://www.youtube.com/@createjoyhappiness" target="_blank" rel="noopener noreferrer" class="dav-yt-subscribe-btn">
+                    <span class="dav-yt-sub-play" aria-hidden="true">▶</span>
+                    <span>Subscribe on YouTube</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="dav-yt-continue-btn" id="yt-modal-continue-btn">
+                    Continue to Portal →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         LIGHTBOX / ZOOM MODAL (Collage, Comic Strip, QR Codes)
+         =================================================================== -->
+    <div id="dav-zoom-modal" class="dav-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dav-zoom-caption">
+        <div class="dav-zoom-card">
+            <button type="button" class="dav-modal-x" id="dav-zoom-close" aria-label="Close enlarged view">&times;</button>
+            <div id="dav-zoom-content"></div>
+            <p id="dav-zoom-caption" class="dav-zoom-caption"></p>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         WALKTHROUGH GUIDE MODAL (Student Login / Educator Sign-Up)
+         =================================================================== -->
+    <div id="dav-guide-modal" class="dav-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dav-guide-title">
+        <div class="dav-guide-modal-card">
+            <button type="button" class="dav-modal-x" id="dav-guide-close" aria-label="Close guide">&times;</button>
+            <span class="dav-pill-badge" id="dav-guide-badge">STEP-BY-STEP GUIDE</span>
+            <h2 id="dav-guide-title">How to Login</h2>
+            <ol id="dav-guide-steps" class="dav-guide-steps"></ol>
+            <div class="dav-guide-modal-actions">
+                <a href="https://new.express.adobe.com/" target="_blank" rel="noopener noreferrer" id="dav-guide-cta" class="dav-btn dav-btn-primary">Open Adobe Express ↗</a>
+                <a href="https://www.youtube.com/@createjoyhappiness" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-outline">▶ Watch Video Tutorials</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         CERTIFICATE PREVIEW & DOWNLOAD MODAL
+         =================================================================== -->
+    <div id="dav-cert-modal" class="dav-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dav-cert-modal-title">
+        <div class="dav-cert-modal-card">
+            <button type="button" class="dav-modal-x" id="dav-cert-close" aria-label="Close certificate">&times;</button>
+            <span class="dav-pill-badge">🏆 CONGRATULATIONS</span>
+            <h2 id="dav-cert-modal-title">Your DAV Participation Certificate is Ready!</h2>
+            <p class="dav-cert-modal-sub">All 3 activities verified! Preview your personalized certificate below and download it.</p>
+            <div class="dav-cert-canvas-wrap">
+                <canvas id="dav-cert-canvas" width="1400" height="990"></canvas>
+            </div>
+            <div class="dav-cert-modal-actions">
+                <button type="button" class="dav-btn dav-btn-primary" id="download-cert-png-btn">⬇ Download Certificate (PNG)</button>
+                <button type="button" class="dav-btn dav-btn-outline" id="print-cert-btn">🖨️ Print / Save as PDF</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
