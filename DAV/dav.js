@@ -7,13 +7,16 @@
 
 const DAV_CONFIG = {
     youtubeChannelUrl: 'https://www.youtube.com/@createjoyhappiness',
+    studentLoginVideoUrl: 'https://www.youtube.com/watch?v=y7da9oY5HbE',
+    studentLoginVideoEmbedUrl: 'https://www.youtube.com/embed/y7da9oY5HbE?autoplay=1&rel=0',
     adobeExpressLoginUrl: 'https://new.express.adobe.com/',
     adobeExpressEducatorSignupUrl: 'https://new.express.adobe.com/a/education',
     cpdPortalUrl: 'https://aeskills.github.io/CPD/',
+    cpdCertificatePortalUrl: 'https://aeskills.github.io/CPD/',
     androidAppUrl: 'https://play.google.com/store/apps/details?id=com.adobe.spark.post',
     iosAppUrl: 'https://apps.apple.com/app/adobe-express-graphic-design/id1051937863',
-    // Optional: Paste a deployed Google Apps Script Web App URL here to sync submissions to Google Sheets
-    googleScriptUrl: ''
+    // Paste your deployed DAV Google Apps Script Web App URL (ending in /exec) below
+    googleScriptUrl: 'https://script.google.com/macros/s/AKfycbxfYQ-mGRb2u6wJIAJoYv63YQHyl-RrNJi_io91DynGlnFosnjxi_68zYKUR-mCLdrv/exec'
 };
 
 const davState = {
@@ -23,6 +26,9 @@ const davState = {
         2: '',
         3: ''
     },
+    activeSubmissionId: '',
+    lastCertificateStudentName: '',
+    markedDownloadedForCurrent: false,
     isSpeakingDemo: false
 };
 
@@ -64,13 +70,28 @@ function setPortalRole(role) {
     trackDavEvent('dav_switch_role', { role: target });
 }
 
+const ALLOWED_ADOBE_LINK_PREFIXES = [
+    'https://express.adobe.com/',
+    'https://new.express.adobe.com/',
+    'https://go.adobe.com/'
+];
+
+const INVALID_ADOBE_LINK_MSG =
+    'Invalid link. Only links starting with https://express.adobe.com/..., https://new.express.adobe.com/..., or https://go.adobe.com/... are accepted.';
+
 /**
- * Validates whether a string is a valid HTTP(S) URL.
+ * Validates that a pasted activity link uses https:// on express.adobe.com,
+ * new.express.adobe.com, or go.adobe.com with a non-empty path.
  */
-function isValidUrl(str) {
+function isValidAdobeActivityLink(str) {
+    const trimmed = (str || '').trim();
+    if (!trimmed) return false;
+    const lower = trimmed.toLowerCase();
+    const hasAllowedPrefix = ALLOWED_ADOBE_LINK_PREFIXES.some(prefix => lower.startsWith(prefix));
+    if (!hasAllowedPrefix) return false;
     try {
-        const parsed = new URL(str.trim());
-        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+        const parsed = new URL(trimmed);
+        return parsed.protocol === 'https:' && Boolean(parsed.pathname && parsed.pathname.length > 1);
     } catch {
         return false;
     }
@@ -131,13 +152,18 @@ function openGuideModal(mode) {
     const modal = document.getElementById('dav-guide-modal');
     const badge = document.getElementById('dav-guide-badge');
     const title = document.getElementById('dav-guide-title');
+    const videoWrap = document.getElementById('dav-guide-video-wrap');
+    const iframe = document.getElementById('dav-guide-iframe');
     const stepsEl = document.getElementById('dav-guide-steps');
     const cta = document.getElementById('dav-guide-cta');
+    const videoLink = document.getElementById('dav-guide-video-link');
     if (!modal || !stepsEl) return;
 
     if (mode === 'educator') {
         if (badge) badge.textContent = '👩‍🏫 TEACHER TUTORIAL';
         if (title) title.textContent = 'How to Sign Up for Adobe Express for Education';
+        if (videoWrap) videoWrap.classList.add('hidden');
+        if (iframe) iframe.src = '';
         stepsEl.innerHTML = `
             <li>Click <strong>Register Free Educator Account</strong> below to open Adobe Express for Education.</li>
             <li>Sign up using your official DAV school email address.</li>
@@ -148,9 +174,17 @@ function openGuideModal(mode) {
             cta.href = DAV_CONFIG.adobeExpressEducatorSignupUrl;
             cta.textContent = 'Register Free Educator Account ↗';
         }
+        if (videoLink) {
+            videoLink.href = DAV_CONFIG.youtubeChannelUrl;
+            videoLink.textContent = '▶ Watch Video Tutorials';
+        }
     } else {
         if (badge) badge.textContent = '🎓 FOR STUDENTS';
         if (title) title.textContent = 'How to Login to Adobe Express';
+        if (videoWrap && iframe) {
+            iframe.src = DAV_CONFIG.studentLoginVideoEmbedUrl;
+            videoWrap.classList.remove('hidden');
+        }
         stepsEl.innerHTML = `
             <li>Collect your official Adobe Express Student ID and password from your DAV school teacher.</li>
             <li>Open <strong>Adobe Express</strong> using the button below and click <strong>Sign In</strong>.</li>
@@ -160,6 +194,10 @@ function openGuideModal(mode) {
             cta.href = DAV_CONFIG.adobeExpressLoginUrl;
             cta.textContent = 'Go to Adobe Express Login ↗';
         }
+        if (videoLink) {
+            videoLink.href = DAV_CONFIG.studentLoginVideoUrl;
+            videoLink.textContent = '▶ Watch on YouTube';
+        }
     }
 
     modal.classList.remove('hidden');
@@ -167,6 +205,8 @@ function openGuideModal(mode) {
 
 function closeGuideModal() {
     const modal = document.getElementById('dav-guide-modal');
+    const iframe = document.getElementById('dav-guide-iframe');
+    if (iframe) iframe.src = '';
     if (modal) modal.classList.add('hidden');
 }
 
@@ -212,8 +252,8 @@ function setupActivitySubmissions() {
             if (!input || !status) return;
 
             const value = input.value.trim();
-            if (!value || !isValidUrl(value)) {
-                status.textContent = 'Please paste a valid link starting with https:// (e.g., https://new.express.adobe.com/...).';
+            if (!isValidAdobeActivityLink(value)) {
+                status.textContent = INVALID_ADOBE_LINK_MSG;
                 status.className = 'dav-link-status is-err';
                 input.focus();
                 return;
@@ -281,7 +321,8 @@ function setupActivity3Preview() {
 }
 
 /**
- * Draws a crisp DAV Participation Certificate onto #dav-cert-canvas.
+ * Draws the official Adobe Express for Education Certificate of Participation
+ * onto #dav-cert-canvas using the student's Name, School, and Class.
  */
 function renderCertificateCanvas(student) {
     const canvas = document.getElementById('dav-cert-canvas');
@@ -290,136 +331,306 @@ function renderCertificateCanvas(student) {
     const W = canvas.width;
     const H = canvas.height;
 
-    // Warm ivory background
-    ctx.fillStyle = '#fdfbf6';
+    const topH = 290;
+    const botY = 825;
+
+    // Pure white certificate body
+    ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle diagonal watermark accents
-    ctx.fillStyle = 'rgba(30, 58, 138, 0.035)';
+    // =========================================================================
+    // 1. TOP RAINBOW MESH BANNER
+    // =========================================================================
+    ctx.save();
     ctx.beginPath();
-    ctx.arc(140, 140, 220, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(245, 158, 11, 0.055)';
+    ctx.rect(0, 0, W, topH);
+    ctx.clip();
+
+    // Base vibrant horizontal rainbow gradient
+    const topGrad = ctx.createLinearGradient(0, 0, W, 0);
+    topGrad.addColorStop(0, '#ff0098');
+    topGrad.addColorStop(0.22, '#ff186b');
+    topGrad.addColorStop(0.32, '#ff4d00');
+    topGrad.addColorStop(0.50, '#ffbf00');
+    topGrad.addColorStop(0.75, '#b2ea00');
+    topGrad.addColorStop(1, '#00e600');
+    ctx.fillStyle = topGrad;
+    ctx.fillRect(0, 0, W, topH);
+
+    // Left magenta curved fold overlay matching official template
+    const foldGrad = ctx.createLinearGradient(0, 0, W * 0.34, topH);
+    foldGrad.addColorStop(0, 'rgba(255, 0, 148, 0.92)');
+    foldGrad.addColorStop(0.75, 'rgba(255, 18, 92, 0.85)');
+    foldGrad.addColorStop(1, 'rgba(255, 72, 0, 0)');
+    ctx.fillStyle = foldGrad;
     ctx.beginPath();
-    ctx.arc(W - 140, H - 140, 240, 0, Math.PI * 2);
+    ctx.moveTo(0, 0);
+    ctx.lineTo(W * 0.25, 0);
+    ctx.bezierCurveTo(W * 0.28, topH * 0.45, W * 0.24, topH * 0.78, W * 0.21, topH);
+    ctx.lineTo(0, topH);
+    ctx.closePath();
     ctx.fill();
 
-    // Outer Sapphire & Inner Saffron Gold borders
-    ctx.strokeStyle = '#1e3a8a';
-    ctx.lineWidth = 18;
-    ctx.strokeRect(32, 32, W - 64, H - 64);
+    // Top-left brand label: Adobe Express / for Education
+    ctx.fillStyle = '#0d0c1d';
+    ctx.textAlign = 'left';
+    ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Adobe Express', 48, 66);
+    ctx.fillText('for Education', 48, 100);
 
-    ctx.strokeStyle = '#d97706';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(56, 56, W - 112, H - 112);
-
-    // Top Header Banner Pill
-    ctx.fillStyle = '#1e3a8a';
-    ctx.beginPath();
-    ctx.roundRect(W / 2 - 260, 95, 520, 52, 26);
-    ctx.fill();
-
-    ctx.fillStyle = '#fef3c7';
-    ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+    // Center white headline
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.16)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 2;
+    ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'center';
-    ctx.fillText('DAV  X  ADOBE EXPRESS FOR EDUCATION', W / 2, 129);
+    ctx.font = '800 46px "Outfit", sans-serif';
+    ctx.fillText('Adobe Express for Education', W / 2, 160);
+    ctx.font = '900 50px "Outfit", sans-serif';
+    ctx.fillText('Creative Activity', W / 2, 222);
+    ctx.restore();
 
-    // Main Certificate Title
-    ctx.fillStyle = '#0f172a';
-    ctx.font = '800 58px "Outfit", sans-serif';
-    ctx.fillText('Certificate of Participation', W / 2, 232);
+    // Top-right delicate white line-art pencil + organic curves
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
 
-    // Decorative gold divider
-    ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 3;
+    const px = W * 0.865;
+    const tipY = topH * 0.83;
+
+    // Pencil shaft & tip
     ctx.beginPath();
-    ctx.moveTo(W / 2 - 180, 262);
-    ctx.lineTo(W / 2 + 180, 262);
+    ctx.moveTo(px - 14, tipY - 56);
+    ctx.lineTo(px - 14, tipY - 110);
+    ctx.moveTo(px + 14, tipY - 56);
+    ctx.lineTo(px + 14, tipY - 110);
+    ctx.moveTo(px - 14, tipY - 56);
+    ctx.lineTo(px, tipY);
+    ctx.lineTo(px + 14, tipY - 56);
+    ctx.closePath();
     ctx.stroke();
 
-    ctx.fillStyle = '#475569';
-    ctx.font = '600 25px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('This certificate is proudly presented to', W / 2, 330);
-
-    // Student Name
-    ctx.fillStyle = '#1e3a8a';
-    ctx.font = '800 62px "Outfit", sans-serif';
-    ctx.fillText(student.name, W / 2, 420);
-
-    // Name underline
-    ctx.strokeStyle = 'rgba(30, 58, 138, 0.25)';
-    ctx.lineWidth = 2;
+    // Sketch ground lines under pencil tip
     ctx.beginPath();
-    ctx.moveTo(W / 2 - 320, 444);
-    ctx.lineTo(W / 2 + 320, 444);
+    ctx.moveTo(px - 80, tipY + 12);
+    ctx.lineTo(px + 80, tipY + 12);
+    ctx.moveTo(px - 55, tipY + 24);
+    ctx.lineTo(px + 55, tipY + 24);
     ctx.stroke();
 
-    // School & Grade line
-    const gradeText = student.section ? `${student.grade} (Section ${student.section})` : student.grade;
-    ctx.fillStyle = '#334155';
-    ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(`${gradeText}  •  ${student.school}`, W / 2, 498);
+    // Flowing swirl curves rising from pencil
+    ctx.beginPath();
+    ctx.moveTo(px - 14, tipY - 110);
+    ctx.bezierCurveTo(px - 40, topH * 0.12, px - 140, topH * 0.45, px - 185, -10);
+    ctx.moveTo(px + 14, tipY - 110);
+    ctx.bezierCurveTo(px + 30, topH * 0.28, px + 95, topH * 0.55, px + 135, -10);
+    ctx.moveTo(px, tipY - 115);
+    ctx.bezierCurveTo(px + 45, topH * 0.12, px - 30, topH * 0.15, px + 70, -10);
+    ctx.stroke();
+    ctx.restore();
+    ctx.restore();
 
-    // Achievement body text
-    ctx.fillStyle = '#475569';
+    // =========================================================================
+    // 2. CENTER WHITE CERTIFICATE BODY
+    // =========================================================================
+    ctx.textAlign = 'center';
+
+    // Certificate of Participation
+    ctx.fillStyle = '#0d0c22';
+    ctx.font = '800 54px "Outfit", sans-serif';
+    ctx.fillText('Certificate of Participation', W / 2, 392);
+
+    // This is presented to
+    ctx.font = '700 25px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('This is presented to', W / 2, 444);
+
+    // Student Name (Bold Italic Serif, auto-scaled for long names)
+    let nameFontSize = 64;
+    ctx.font = `italic 700 ${nameFontSize}px "Playfair Display", Georgia, serif`;
+    while (ctx.measureText(student.name).width > 940 && nameFontSize > 36) {
+        nameFontSize -= 2;
+        ctx.font = `italic 700 ${nameFontSize}px "Playfair Display", Georgia, serif`;
+    }
+    ctx.fillStyle = '#0d0c22';
+    ctx.fillText(student.name, W / 2, 534);
+
+    // Horizontal rule under Student Name
+    ctx.strokeStyle = '#1e1b2e';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 420, 566);
+    ctx.lineTo(W / 2 + 420, 566);
+    ctx.stroke();
+
+    // School Name, Class (auto-scaled if very long)
+    const classText = student.section ? `${student.grade} (${student.section})` : student.grade;
+    const schoolClassLine = `${student.school}, ${classText}`;
+    let schoolFontSize = 25;
+    ctx.font = `500 ${schoolFontSize}px "Plus Jakarta Sans", sans-serif`;
+    while (ctx.measureText(schoolClassLine).width > 1100 && schoolFontSize > 18) {
+        schoolFontSize -= 1;
+        ctx.font = `500 ${schoolFontSize}px "Plus Jakarta Sans", sans-serif`;
+    }
+    ctx.fillStyle = '#1e1b2e';
+    ctx.fillText(schoolClassLine, W / 2, 616);
+
+    // Official citation paragraph
+    ctx.fillStyle = '#0d0c22';
     ctx.font = '500 23px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('for successfully completing all three creative digital storytelling challenges:', W / 2, 575);
+    ctx.fillText('for actively participating in the Adobe Express for Education Creative Activity', W / 2, 704);
+    ctx.fillText('and demonstrating creativity and innovative use of the platform.', W / 2, 742);
 
-    ctx.fillStyle = '#0f172a';
-    ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('1. Generate an Image   •   2. Make a Comic Strip   •   3. Animate a Character', W / 2, 618);
+    // =========================================================================
+    // 3. BOTTOM GRADIENT BAR & AWARDED DATE
+    // =========================================================================
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, botY, W, H - botY);
+    ctx.clip();
 
-    // Bottom Seal & Date / Signature
-    const issuedDate = new Date().toLocaleDateString('en-IN', {
-        day: '2-digit',
-        month: 'short',
+    const botGrad = ctx.createLinearGradient(0, botY, W, botY);
+    botGrad.addColorStop(0, '#62afff');
+    botGrad.addColorStop(0.09, '#626bff');
+    botGrad.addColorStop(0.28, '#8f00ff');
+    botGrad.addColorStop(0.55, '#eb00c8');
+    botGrad.addColorStop(0.82, '#ff0088');
+    botGrad.addColorStop(1, '#ff0059');
+    ctx.fillStyle = botGrad;
+    ctx.fillRect(0, botY, W, H - botY);
+
+    // Subtle soft blue curved highlight on the far left of the bottom bar
+    const botLeftGrad = ctx.createLinearGradient(0, botY, W * 0.14, botY);
+    botLeftGrad.addColorStop(0, 'rgba(130, 195, 255, 0.72)');
+    botLeftGrad.addColorStop(1, 'rgba(110, 40, 255, 0)');
+    ctx.fillStyle = botLeftGrad;
+    ctx.beginPath();
+    ctx.moveTo(0, botY);
+    ctx.lineTo(W * 0.10, botY);
+    ctx.quadraticCurveTo(W * 0.08, botY + (H - botY) * 0.55, W * 0.12, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+    ctx.fill();
+
+    // Date awarded text on bottom right
+    const issuedDate = new Date().toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
         year: 'numeric'
     });
-
-    // Gold Seal
-    ctx.fillStyle = '#f59e0b';
-    ctx.beginPath();
-    ctx.arc(W / 2, 775, 58, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#1e3a8a';
-    ctx.lineWidth = 4;
-    ctx.stroke();
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 20px "Outfit", sans-serif';
-    ctx.fillText('DAV', W / 2, 770);
-    ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('VERIFIED', W / 2, 793);
-
-    // Left Date
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#0f172a';
-    ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(issuedDate, 290, 815);
-    ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(165, 830);
-    ctx.lineTo(415, 830);
-    ctx.stroke();
-    ctx.fillStyle = '#64748b';
-    ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('Date Issued', 290, 862);
-
-    // Right Program Sign-off
-    ctx.fillStyle = '#0f172a';
-    ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('DAV X Adobe Express', W - 290, 815);
-    ctx.beginPath();
-    ctx.moveTo(W - 415, 830);
-    ctx.lineTo(W - 165, 830);
-    ctx.stroke();
-    ctx.fillStyle = '#64748b';
-    ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('Program Team', W - 290, 862);
+    ctx.textAlign = 'right';
+    ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(`The certificate is awarded on: ${issuedDate}`, W - 56, botY + 72);
+    ctx.restore();
 }
 
 /**
- * Validates student details and all 3 activity links, then generates the certificate.
+ * Sends data to Google Apps Script via JSONP (with silent no-cors fetch fallback).
+ */
+function sendToAppsScript(params) {
+    if (!DAV_CONFIG.googleScriptUrl || !DAV_CONFIG.googleScriptUrl.trim()) {
+        return Promise.resolve(null);
+    }
+    const baseUrl = DAV_CONFIG.googleScriptUrl.trim();
+    const qs = new URLSearchParams(params).toString();
+
+    return new Promise((resolve) => {
+        const cbName = 'dav_jsonp_' + Math.round(100000 * Math.random());
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        const script = document.createElement('script');
+        let settled = false;
+
+        const cleanup = () => {
+            if (script.parentNode) script.parentNode.removeChild(script);
+            delete window[cbName];
+        };
+
+        const timer = setTimeout(() => {
+            if (!settled) {
+                settled = true;
+                cleanup();
+                resolve(null);
+            }
+        }, 8000);
+
+        window[cbName] = (res) => {
+            if (!settled) {
+                settled = true;
+                clearTimeout(timer);
+                cleanup();
+                resolve(res);
+            }
+        };
+
+        script.onerror = () => {
+            if (!settled) {
+                settled = true;
+                clearTimeout(timer);
+                cleanup();
+                fetch(`${baseUrl}${sep}${qs}`, { mode: 'no-cors' }).catch(() => {});
+                resolve(null);
+            }
+        };
+
+        script.src = `${baseUrl}${sep}${qs}&prefix=${cbName}`;
+        script.async = true;
+        document.head.appendChild(script);
+    });
+}
+
+/**
+ * Resets all student form inputs and activity link states for the next response.
+ */
+function resetStudentForm() {
+    ['student-name', 'student-school', 'student-section', 'activity-1-link', 'activity-2-link', 'activity-3-link'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+
+    const gradeEl = document.getElementById('student-grade');
+    if (gradeEl) gradeEl.value = '';
+
+    const consentEl = document.getElementById('student-consent');
+    if (consentEl) consentEl.checked = false;
+
+    ['1', '2', '3'].forEach(num => {
+        davState.submittedLinks[num] = '';
+        const status = document.getElementById(`activity-${num}-status`);
+        if (status) {
+            status.textContent = '';
+            status.className = 'dav-link-status';
+        }
+    });
+
+    const feedback = document.getElementById('cert-validation-msg');
+    if (feedback) feedback.textContent = '';
+}
+
+/**
+ * Marks the active submission as downloaded ("Yes") in Google Sheets.
+ */
+function markCertificateDownloaded() {
+    if (!davState.activeSubmissionId || davState.markedDownloadedForCurrent) return;
+    davState.markedDownloadedForCurrent = true;
+
+    try {
+        const saved = JSON.parse(localStorage.getItem('dav_latest_submission') || '{}');
+        saved.certificateDownloaded = 'Yes';
+        localStorage.setItem('dav_latest_submission', JSON.stringify(saved));
+    } catch (e) {}
+
+    sendToAppsScript({
+        action: 'markDownloaded',
+        submissionId: davState.activeSubmissionId
+    });
+}
+
+/**
+ * Validates student details and all 3 activity links, submits to Google Sheets,
+ * generates the certificate, and resets the form for a fresh response.
  */
 function setupCertificateFlow() {
     const getCertBtn = document.getElementById('get-certificate-btn');
@@ -455,8 +666,13 @@ function setupCertificateFlow() {
                 const input = document.getElementById(`activity-${num}-link`);
                 const status = document.getElementById(`activity-${num}-status`);
                 const val = (input?.value || davState.submittedLinks[num] || '').trim();
-                if (!val || !isValidUrl(val)) {
-                    if (feedback) feedback.textContent = `Please enter and submit a valid Adobe Express link for Activity ${num}.`;
+                if (!isValidAdobeActivityLink(val)) {
+                    if (status) {
+                        status.textContent = INVALID_ADOBE_LINK_MSG;
+                        status.className = 'dav-link-status is-err';
+                    }
+                    if (feedback) feedback.textContent = `Activity ${num}: ${INVALID_ADOBE_LINK_MSG}`;
+                    input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     input?.focus();
                     return;
                 }
@@ -467,14 +683,22 @@ function setupCertificateFlow() {
                 }
             }
 
+            const submissionId = `DAV-${Date.now()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+            davState.activeSubmissionId = submissionId;
+            davState.lastCertificateStudentName = name;
+            davState.markedDownloadedForCurrent = false;
+
             const payload = {
+                submissionId,
                 name,
                 school,
                 grade,
                 section,
+                consent: 'Yes',
                 link1: davState.submittedLinks['1'],
                 link2: davState.submittedLinks['2'],
                 link3: davState.submittedLinks['3'],
+                certificateDownloaded: 'No',
                 submittedAt: new Date().toISOString()
             };
 
@@ -482,23 +706,34 @@ function setupCertificateFlow() {
                 localStorage.setItem('dav_latest_submission', JSON.stringify(payload));
             } catch (e) {}
 
-            // Optional Google Apps Script submission when configured
-            if (DAV_CONFIG.googleScriptUrl) {
-                const qs = new URLSearchParams({
-                    action: 'submitDavWork',
-                    name: payload.name,
-                    school: payload.school,
-                    grade: payload.grade,
-                    section: payload.section,
-                    link1: payload.link1,
-                    link2: payload.link2,
-                    link3: payload.link3
-                }).toString();
-                fetch(`${DAV_CONFIG.googleScriptUrl}?${qs}`, { mode: 'no-cors' }).catch(() => {});
+            // Submit initial row to Google Apps Script (Certificate Downloaded = "No" until clicked)
+            sendToAppsScript({
+                action: 'submitDavWork',
+                submissionId: payload.submissionId,
+                name: payload.name,
+                school: payload.school,
+                grade: payload.grade,
+                section: payload.section,
+                consent: payload.consent,
+                link1: payload.link1,
+                link2: payload.link2,
+                link3: payload.link3,
+                certificateDownloaded: 'No'
+            });
+
+            const renderAfterFonts = () => {
+                renderCertificateCanvas(payload);
+                if (certModal) certModal.classList.remove('hidden');
+            };
+
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(renderAfterFonts).catch(renderAfterFonts);
+            } else {
+                renderAfterFonts();
             }
 
-            renderCertificateCanvas(payload);
-            if (certModal) certModal.classList.remove('hidden');
+            // Reset form right away so the portal is ready for a new response
+            resetStudentForm();
             trackDavEvent('dav_certificate_generated', { grade });
         });
     }
@@ -515,12 +750,13 @@ function setupCertificateFlow() {
     if (downloadBtn) {
         downloadBtn.addEventListener('click', () => {
             const canvas = document.getElementById('dav-cert-canvas');
-            const name = (document.getElementById('student-name')?.value || 'Student').trim().replace(/\s+/g, '_');
+            const name = (davState.lastCertificateStudentName || 'Student').trim().replace(/\s+/g, '_');
             if (!canvas) return;
             const a = document.createElement('a');
             a.download = `DAV_Adobe_Express_Certificate_${name}.png`;
             a.href = canvas.toDataURL('image/png');
             a.click();
+            markCertificateDownloaded();
         });
     }
 
@@ -536,16 +772,36 @@ function setupCertificateFlow() {
                 </head><body><img src="${canvas.toDataURL('image/png')}" onload="window.print();"></body></html>
             `);
             win.document.close();
+            markCertificateDownloaded();
         });
     }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Welcome YouTube popup: appears on first load and on every reload
+    // 1. Welcome YouTube popup & Navbar YouTube Tooltip
     const ytModal = document.getElementById('yt-welcome-modal');
     const ytCloseX = document.getElementById('yt-modal-close-x');
     const ytContinue = document.getElementById('yt-modal-continue-btn');
-    const closeYtModal = () => ytModal?.classList.add('hidden');
+    const ytTooltip = document.getElementById('dav-yt-tooltip');
+    const ytTooltipClose = document.getElementById('dav-yt-tooltip-close');
+    let ytTooltipTimer = null;
+
+    const hideYtTooltip = () => {
+        ytTooltip?.classList.add('hidden');
+        if (ytTooltipTimer) {
+            clearTimeout(ytTooltipTimer);
+            ytTooltipTimer = null;
+        }
+    };
+
+    const closeYtModal = () => {
+        ytModal?.classList.add('hidden');
+        if (ytTooltip) {
+            ytTooltip.classList.remove('hidden');
+            if (ytTooltipTimer) clearTimeout(ytTooltipTimer);
+            ytTooltipTimer = setTimeout(hideYtTooltip, 4000);
+        }
+    };
 
     if (ytModal) {
         ytModal.classList.remove('hidden');
@@ -555,6 +811,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (ytCloseX) ytCloseX.addEventListener('click', closeYtModal);
     if (ytContinue) ytContinue.addEventListener('click', closeYtModal);
+    if (ytTooltipClose) {
+        ytTooltipClose.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            hideYtTooltip();
+        });
+    }
+
+    // Wire Quick CPD Certificate Card URL
+    const quickCpdCard = document.getElementById('quick-cpd-cert-card');
+    if (quickCpdCard && DAV_CONFIG.cpdCertificatePortalUrl) {
+        quickCpdCard.href = DAV_CONFIG.cpdCertificatePortalUrl;
+    }
 
     // 2. Role Switcher (Student / Educator)
     const studentBtn = document.getElementById('role-btn-student');

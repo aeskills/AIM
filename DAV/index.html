@@ -19,9 +19,9 @@
     <meta name="description" content="DAV X Adobe Express for Education — Empowering DAV's academic community across India with next-gen digital creativity, student AI activities, and educator training.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="dav.css?v=1.0">
-    <script src="dav.js?v=1.0" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dav.css?v=1.7">
+    <script src="dav.js?v=1.9" defer></script>
 </head>
 <body>
     <!-- Ambient Backdrop -->
@@ -31,17 +31,24 @@
     <header class="dav-header">
         <div class="dav-header-inner">
             <a href="./" class="dav-brand" aria-label="DAV X Adobe Express for Education">
-                <span class="dav-brand-mark" aria-hidden="true">DAV</span>
                 <span class="dav-brand-text">
                     <strong>DAV</strong> <span class="dav-brand-x">X</span> Adobe Express for Education
                 </span>
             </a>
 
             <div class="dav-header-actions">
-                <a href="https://www.youtube.com/@createjoyhappiness" target="_blank" rel="noopener noreferrer" class="dav-yt-nav-btn">
-                    <span class="dav-yt-icon" aria-hidden="true">▶</span>
-                    <span>YouTube Tutorials</span>
-                </a>
+                <div class="dav-yt-wrap" id="dav-yt-wrap">
+                    <a href="https://www.youtube.com/@createjoyhappiness" target="_blank" rel="noopener noreferrer" class="dav-yt-nav-btn" id="dav-yt-nav-btn">
+                        <span class="dav-yt-icon" aria-hidden="true">▶</span>
+                        <span>YouTube Tutorials</span>
+                    </a>
+                    <div class="dav-yt-tooltip hidden" id="dav-yt-tooltip" role="status">
+                        <span class="dav-yt-tooltip-caret" aria-hidden="true"></span>
+                        <span class="dav-yt-tooltip-dot" aria-hidden="true"></span>
+                        <span class="dav-yt-tooltip-text">Subscribe on YouTube to explore Adobe Express independently.</span>
+                        <button type="button" class="dav-yt-tooltip-close" id="dav-yt-tooltip-close" aria-label="Dismiss YouTube tip">&times;</button>
+                    </div>
+                </div>
 
                 <div class="dav-role-switcher" role="tablist" aria-label="Switch Portal View">
                     <button type="button" class="dav-role-btn active" id="role-btn-student" data-role="student" role="tab" aria-selected="true">
@@ -61,7 +68,12 @@
              =============================================================== -->
         <div id="view-student" class="dav-view-panel">
             <!-- Hero Section -->
-            <section class="dav-hero-card">
+            <section class="dav-hero-card dav-hero-banner-card" id="student-hero-card">
+                <div class="dav-hero-banner-wrap" aria-hidden="true">
+                    <img src="assets/dav_hero_ai_banner.jpg?v=3" alt="DAV X Adobe Express Banner" class="dav-hero-banner-img" id="student-hero-banner-img" fetchpriority="high" decoding="async">
+                </div>
+                <div class="dav-hero-scrim" aria-hidden="true"></div>
+
                 <div class="dav-hero-content">
                     <span class="dav-pill-badge">🎓 FOR STUDENTS</span>
                     <h1 class="dav-hero-title">DAV <span class="dav-accent-x">X</span> Adobe Express for Education</h1>
@@ -73,29 +85,6 @@
                         <a href="https://new.express.adobe.com/" target="_blank" rel="noopener noreferrer" class="dav-hero-text-link">
                             Login to Adobe Express →
                         </a>
-                    </div>
-                </div>
-
-                <div class="dav-hero-visual" aria-hidden="true">
-                    <div class="dav-network-card">
-                        <div class="dav-orbit-ring dav-orbit-1"></div>
-                        <div class="dav-orbit-ring dav-orbit-2"></div>
-                        <div class="dav-emblem-core">
-                            <span class="dav-emblem-crest">DAV</span>
-                            <span class="dav-emblem-sub">DIGITAL STUDIO</span>
-                        </div>
-                        <div class="dav-zone-pin dav-pin-north">
-                            <span class="dav-pin-dot"></span>
-                            <div><strong>North &amp; NCR</strong><small>28.61° N, 77.20° E</small></div>
-                        </div>
-                        <div class="dav-zone-pin dav-pin-west">
-                            <span class="dav-pin-dot"></span>
-                            <div><strong>Pan-India Schools</strong><small>900+ Campuses</small></div>
-                        </div>
-                        <div class="dav-network-footer">
-                            <span class="dav-live-dot"></span>
-                            <span>DAV CMC • PAN-INDIA NETWORK</span>
-                        </div>
                     </div>
                 </div>
             </section>
@@ -140,9 +129,14 @@
                     <div class="dav-guide-copy">
                         <h3>Sign in to Adobe Express in under two minutes using your school Student ID.</h3>
                         <p>Watch this quick walkthrough to see how to sign in to Adobe Express on your school computer, Chromebook, tablet, or phone. Get your official Adobe Express Student ID and password from your School Teacher.</p>
-                        <a href="https://new.express.adobe.com/" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-primary">
-                            Go to Adobe Express Login ↗
-                        </a>
+                        <div class="dav-activity-cta-row">
+                            <a href="https://new.express.adobe.com/" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-primary">
+                                Go to Adobe Express Login ↗
+                            </a>
+                            <a href="https://www.youtube.com/watch?v=y7da9oY5HbE" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-outline">
+                                ▶ Watch on YouTube
+                            </a>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -164,7 +158,7 @@
                     <div class="dav-card-title-row">
                         <span class="dav-step-dot" aria-hidden="true">●</span>
                         <div>
-                            <h3>DAV X Adobe Express for Education — Student Details</h3>
+                            <h3>DAV <span class="dav-brand-x">X</span> Adobe Express for Education — Student Details</h3>
                             <p>Enter your details carefully — your name and school will be printed on your completion certificate.</p>
                         </div>
                     </div>
@@ -462,7 +456,12 @@
              =============================================================== -->
         <div id="view-educator" class="dav-view-panel hidden">
             <!-- Educator Hero Card -->
-            <section class="dav-hero-card">
+            <section class="dav-hero-card dav-hero-banner-card" id="educator-hero-card">
+                <div class="dav-hero-banner-wrap" aria-hidden="true">
+                    <img src="assets/dav_hero_ai_banner.jpg?v=3" alt="DAV X Adobe Express Educator Banner" class="dav-hero-banner-img" id="educator-hero-banner-img" fetchpriority="high" decoding="async">
+                </div>
+                <div class="dav-hero-scrim" aria-hidden="true"></div>
+
                 <div class="dav-hero-content">
                     <span class="dav-pill-badge">👩‍🏫 FOR EDUCATORS</span>
                     <h1 class="dav-hero-title">DAV <span class="dav-accent-x">X</span> Adobe Express for Education</h1>
@@ -474,29 +473,6 @@
                         <a href="https://new.express.adobe.com/" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-outline">
                             <span aria-hidden="true">🔑</span> Sign In
                         </a>
-                    </div>
-                </div>
-
-                <div class="dav-hero-visual" aria-hidden="true">
-                    <div class="dav-network-card">
-                        <div class="dav-orbit-ring dav-orbit-1"></div>
-                        <div class="dav-orbit-ring dav-orbit-2"></div>
-                        <div class="dav-emblem-core">
-                            <span class="dav-emblem-crest">DAV</span>
-                            <span class="dav-emblem-sub">EDUCATOR HUB</span>
-                        </div>
-                        <div class="dav-zone-pin dav-pin-north">
-                            <span class="dav-pin-dot"></span>
-                            <div><strong>Faculty Empowerment</strong><small>Free K-12 Access</small></div>
-                        </div>
-                        <div class="dav-zone-pin dav-pin-west">
-                            <span class="dav-pin-dot"></span>
-                            <div><strong>CPD Certified</strong><small>Classroom Ready</small></div>
-                        </div>
-                        <div class="dav-network-footer">
-                            <span class="dav-live-dot"></span>
-                            <span>DAV CMC • EDUCATOR NETWORK</span>
-                        </div>
                     </div>
                 </div>
             </section>
@@ -548,6 +524,41 @@
                         </div>
                     </div>
                 </div>
+            </section>
+
+            <!-- Get Quick CPD Certificate -->
+            <section class="dav-section-block">
+                <div class="dav-section-head">
+                    <span class="dav-pill-badge">⚡ COMBINED CERTIFICATION</span>
+                    <h2 class="dav-section-title">Get Quick CPD Certificate</h2>
+                </div>
+
+                <a href="https://aeskills.github.io/CPD/" target="_blank" rel="noopener noreferrer" class="dav-two-col-card dav-cpd-cert-card" id="quick-cpd-cert-card">
+                    <div class="dav-cpd-cert-mock" aria-hidden="true">
+                        <div class="dav-cpd-cert-sheet">
+                            <span class="dav-cpd-cert-badge">🎓 OFFICIAL CPD PORTAL</span>
+                            <h4>Combined CPD Certificate</h4>
+                            <p>DAV <span class="dav-brand-x">X</span> Adobe Express for Education</p>
+                            <div class="dav-cpd-cert-meta">
+                                <span>✓ All CPDs Included</span>
+                                <span>✓ Instant Download</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dav-guide-copy">
+                        <h3>Claim your combined CPD certificates in one click.</h3>
+                        <p>Completed your Continuous Professional Development sessions? Visit the dedicated CPD Certificate Portal to verify your sessions and instantly download your official educator CPD certificates across all completed modules.</p>
+                        <div class="dav-skills-row">
+                            <span class="dav-skill-pill">⚡ Quick Verification</span>
+                            <span class="dav-skill-pill">📜 Combined CPD Access</span>
+                            <span class="dav-skill-pill">🏅 Official Educator Certificate</span>
+                        </div>
+                        <span class="dav-btn dav-btn-primary" id="quick-cpd-cert-btn">
+                            Get Quick CPD Certificate ↗
+                        </span>
+                    </div>
+                </a>
             </section>
 
             <!-- Teacher Training / CPD -->
@@ -622,7 +633,7 @@
     </main>
 
     <footer class="dav-footer">
-        <p>&copy; 2026 DAV X Adobe Express for Education. Built for DAV Students &amp; Educators.</p>
+        <p>DAV <span class="dav-brand-x">X</span> Adobe Express for Education</p>
     </footer>
 
     <!-- ===================================================================
@@ -683,10 +694,13 @@
             <button type="button" class="dav-modal-x" id="dav-guide-close" aria-label="Close guide">&times;</button>
             <span class="dav-pill-badge" id="dav-guide-badge">STEP-BY-STEP GUIDE</span>
             <h2 id="dav-guide-title">How to Login</h2>
+            <div id="dav-guide-video-wrap" class="dav-guide-video-wrap hidden">
+                <iframe id="dav-guide-iframe" src="" title="Adobe Express Tutorial Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
             <ol id="dav-guide-steps" class="dav-guide-steps"></ol>
             <div class="dav-guide-modal-actions">
                 <a href="https://new.express.adobe.com/" target="_blank" rel="noopener noreferrer" id="dav-guide-cta" class="dav-btn dav-btn-primary">Open Adobe Express ↗</a>
-                <a href="https://www.youtube.com/@createjoyhappiness" target="_blank" rel="noopener noreferrer" class="dav-btn dav-btn-outline">▶ Watch Video Tutorials</a>
+                <a href="https://www.youtube.com/watch?v=y7da9oY5HbE" target="_blank" rel="noopener noreferrer" id="dav-guide-video-link" class="dav-btn dav-btn-outline">▶ Watch on YouTube</a>
             </div>
         </div>
     </div>
@@ -701,7 +715,7 @@
             <h2 id="dav-cert-modal-title">Your DAV Participation Certificate is Ready!</h2>
             <p class="dav-cert-modal-sub">All 3 activities verified! Preview your personalized certificate below and download it.</p>
             <div class="dav-cert-canvas-wrap">
-                <canvas id="dav-cert-canvas" width="1400" height="990"></canvas>
+                <canvas id="dav-cert-canvas" width="1600" height="950"></canvas>
             </div>
             <div class="dav-cert-modal-actions">
                 <button type="button" class="dav-btn dav-btn-primary" id="download-cert-png-btn">⬇ Download Certificate (PNG)</button>
