@@ -25,7 +25,7 @@
     <!-- Fast pre-compiled curriculum data & offline-first resilience -->
     <script src="curriculum-data.js?v=3.0" defer></script>
     <script src="xlsx.full.min.js" defer></script>
-    <script src="app.js?v=3.7" defer></script>
+    <script src="app.js?v=3.8" defer></script>
 </head>
 <body>
     <!-- Global Background Removed -->
@@ -115,12 +115,12 @@
                     <!-- Tile 1: Activity of the Month -->
                     <div class="ae-tile-card" id="tile-aotm" tabindex="0" role="button" aria-label="Activity of the Month">
                         <div class="ae-tile-thumb-wrap">
-                            <img src="one_year_one_word_bg.jpg?v=1" alt="One Year One Word Illustration" class="ae-tile-thumb-img" />
+                            <img src="future_me_vision_board_bg.jpg?v=1" alt="Future Me Vision Board Illustration" class="ae-tile-thumb-img" />
                             <div class="ae-tile-badge" data-i18n="activityOfMonthTag">⭐ Activity of the Month</div>
                         </div>
                         <div class="ae-tile-info">
-                            <h3 class="ae-tile-title" id="tile-1-title" data-i18n="activityOfMonthTitle">One Year One Word</h3>
-                            <p class="ae-tile-desc" id="tile-1-desc" data-i18n="independenceDesc">One Word, One Feeling – My Year in a Word! Choose one word that best describes your year and turn it into a creative Adobe Express design.</p>
+                            <h3 class="ae-tile-title" id="tile-1-title" data-i18n="activityOfMonthTitle">Future Me Vision Board: Dream It, Plan It, Create It!</h3>
+                            <p class="ae-tile-desc" id="tile-1-desc" data-i18n="independenceDesc">Imagine the person you aspire to become, explore your goals, and create a personalised Vision Board using Adobe Express!</p>
                         </div>
                     </div>
 
@@ -396,11 +396,11 @@
             <button type="button" class="modal-close-btn" id="close-aotm-modal-btn" aria-label="Close popup">&times;</button>
             <div class="ae-modal-header">
                 <span class="ae-modal-badge" data-i18n="activityOfMonthTag">⭐ Activity of the Month</span>
-                <h2 id="aotm-modal-title" class="ae-modal-title" data-i18n="activityOfMonthTitle">One Year One Word</h2>
+                <h2 id="aotm-modal-title" class="ae-modal-title" data-i18n="activityOfMonthTitle">Future Me Vision Board: Dream It, Plan It, Create It!</h2>
             </div>
 
             <!-- In-Modal Language Selection (English / Hindi) -->
-            <div class="ae-modal-lang-toggle">
+            <div class="ae-modal-lang-toggle hidden" id="aotm-modal-lang-toggle">
                 <span class="ae-modal-lang-label">Select Language:</span>
                 <div class="ae-pill-group">
                     <button type="button" class="ae-pill-btn active" id="aotm-modal-lang-en">English</button>
@@ -441,7 +441,7 @@
 
             <!-- Action Buttons -->
             <div id="aotm-modal-actions" class="ae-modal-actions">
-                <a href="https://new.express.adobe.com/design/template/urn:aaid:sc:VA6C2:4578130d-2832-5a31-b822-208b7d153abe?category=text&entryPoint=template&taskID=logo" target="_blank" rel="noopener noreferrer" id="aotm-modal-template-btn" class="btn btn-primary" style="background-color: #5448ff; border-color: #5448ff; flex: 1.2;">
+                <a href="https://new.express.adobe.com/new?instructions=view%3Aexpress%2Fhow-to%2Fin-app%2Ffuture-me-vision-board" target="_blank" rel="noopener noreferrer" id="aotm-modal-template-btn" class="btn btn-primary" style="background-color: #5448ff; border-color: #5448ff; flex: 1.2;">
                     Activity Template
                 </a>
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLScu7n1TAs4qke7E8vrL-iyzpVzewa9ChQkpMB9wpOyv2cpbAQ/viewform" target="_blank" rel="noopener noreferrer" id="aotm-modal-submit-btn" class="btn btn-secondary" style="flex: 1;">

@@ -6,15 +6,39 @@
 
 const AOTM_HISTORY = [
     {
+        id: 'future-me-vision-board',
+        number: 8,
+        isCurrent: true,
+        thumbnail: '../future_me_vision_board_bg.jpg?v=1',
+        thumbnailPosition: 'center center',
+        uploadedDate: '31 Dec 2026',
+        uploadedDateHi: '31 दिसंबर 2026',
+        removedDate: 'Present',
+        removedDateHi: 'वर्तमान (सक्रिय)',
+        titleEn: 'Future Me Vision Board: Dream It, Plan It, Create It!',
+        titleHi: 'Future Me Vision Board: Dream It, Plan It, Create It! (English Only)',
+        descEn: "As we step into the New Year, let's take a moment to imagine the person we aspire to become and the dreams and goals we wish to achieve. Reflect on what inspires and motivates you, explore your aspirations, and bring your vision for the future to life by creating a personalised vision board using Adobe Express.",
+        descHi: "As we step into the New Year, let's take a moment to imagine the person we aspire to become and the dreams and goals we wish to achieve. Reflect on what inspires and motivates you, explore your aspirations, and bring your vision for the future to life by creating a personalised vision board using Adobe Express.",
+        templates: [
+            {
+                labelEn: 'Activity Template (English)',
+                labelHi: 'Activity Template (English)',
+                url: 'https://new.express.adobe.com/new?instructions=view%3Aexpress%2Fhow-to%2Fin-app%2Ffuture-me-vision-board'
+            }
+        ],
+        submitUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScu7n1TAs4qke7E8vrL-iyzpVzewa9ChQkpMB9wpOyv2cpbAQ/viewform',
+        tutorials: []
+    },
+    {
         id: 'one-year-one-word',
         number: 7,
-        isCurrent: true,
+        isCurrent: false,
         thumbnail: '../one_year_one_word_bg.jpg?v=1',
         thumbnailPosition: 'center center',
         uploadedDate: '11 Dec 2026',
         uploadedDateHi: '11 दिसंबर 2026',
-        removedDate: 'Present',
-        removedDateHi: 'वर्तमान (सक्रिय)',
+        removedDate: '31 Dec 2026',
+        removedDateHi: '31 दिसंबर 2026',
         titleEn: 'One Year One Word',
         titleHi: 'एक साल, एक शब्द',
         descEn: 'One Word, One Feeling – My Year in a Word! Choose one word that best describes how you felt this year and use the template to turn it into a creative and meaningful logo using Adobe Express.',
@@ -26,7 +50,6 @@ const AOTM_HISTORY = [
                 url: 'https://new.express.adobe.com/design/template/urn:aaid:sc:VA6C2:4578130d-2832-5a31-b822-208b7d153abe?category=text&entryPoint=template&taskID=logo'
             }
         ],
-        submitUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScu7n1TAs4qke7E8vrL-iyzpVzewa9ChQkpMB9wpOyv2cpbAQ/viewform',
         tutorials: []
     },
     {

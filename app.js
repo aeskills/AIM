@@ -190,35 +190,25 @@ const MONTH_TRANSLATION_MAP = {
     'दिसम्बर': { en: 'December', hi: 'दिसंबर', altHi: ['दिसंबर', 'दिसम्बर'], index: 12 }
 };
 
+const VISION_BOARD_ACTIVITY = {
+    comingSoon: false,
+    englishOnly: true,
+    title: "Future Me Vision Board: Dream It, Plan It, Create It!",
+    tileDesc: "Imagine the person you aspire to become, explore your goals, and create a personalised Vision Board using Adobe Express!",
+    desc: "<p style=\"margin: 0 0 0.5rem 0; line-height: 1.48;\">As we step into the New Year, let's take a moment to imagine the person we aspire to become and the dreams and goals we wish to achieve. Reflect on what inspires and motivates you, explore your aspirations, and bring your vision for the future to life by creating a personalised vision board using Adobe Express. Let’s visualise our dreams, embrace new possibilities, and make this year count!</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.84rem;\">Dream It. Plan It. Create It!</div>",
+    templateUrl: "https://new.express.adobe.com/new?instructions=view%3Aexpress%2Fhow-to%2Fin-app%2Ffuture-me-vision-board",
+    submitUrl: "https://docs.google.com/forms/d/e/1FAIpQLScu7n1TAs4qke7E8vrL-iyzpVzewa9ChQkpMB9wpOyv2cpbAQ/viewform",
+    videoUrl: "",
+    videoId: "",
+    videoTitle: "Tutorial",
+    videoSubtitle: "Watch before you design",
+    btnText: "Activity Template",
+    watchBtnText: "▶ Watch"
+};
+
 const MONTHLY_ACTIVITIES = {
-    en: {
-        comingSoon: false,
-        title: "One Year One Word",
-        tileDesc: "One Word, One Feeling – My Year in a Word! Choose one word that best describes your year and turn it into a creative Adobe Express design.",
-        desc: "<p style=\"margin: 0 0 0.45rem 0; font-weight: 700; color: #111827;\">One Word, One Feeling – My Year in a Word!</p><p style=\"margin: 0 0 0.45rem 0; line-height: 1.42;\">If you had to describe this year using just one word, what would it be? Happy, grateful, exciting, inspiring, adventurous, or something completely different?</p><p style=\"margin: 0 0 0.45rem 0; line-height: 1.42;\">Think about the moments, experiences, achievements, and memories that made this year special. Choose one word that best describes how you felt this year and express why you chose it.</p><p style=\"margin: 0 0 0.5rem 0; line-height: 1.42;\">Now, Use the template to turn your chosen word into a creative and meaningful logo using Adobe Express!</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.84rem;\">One Year. One Word. Endless Creativity. Express Your Feeling!</div>",
-        templateUrl: "https://new.express.adobe.com/design/template/urn:aaid:sc:VA6C2:4578130d-2832-5a31-b822-208b7d153abe?category=text&entryPoint=template&taskID=logo",
-        submitUrl: "https://docs.google.com/forms/d/e/1FAIpQLScu7n1TAs4qke7E8vrL-iyzpVzewa9ChQkpMB9wpOyv2cpbAQ/viewform",
-        videoUrl: "",
-        videoId: "",
-        videoTitle: "Tutorial",
-        videoSubtitle: "Watch before you design",
-        btnText: "Activity Template",
-        watchBtnText: "▶ Watch"
-    },
-    hi: {
-        comingSoon: false,
-        title: "एक साल, एक शब्द",
-        tileDesc: "एक शब्द, एक भावना – एक शब्द में मेरा साल! ऐसा एक शब्द चुनें जो आपके इस साल को सबसे बेहतर दर्शाता हो और Adobe Express से उसे रचनात्मक रूप दें।",
-        desc: "<p style=\"margin: 0 0 0.45rem 0; font-weight: 700; color: #111827;\">एक शब्द, एक भावना – एक शब्द में मेरा साल!</p><p style=\"margin: 0 0 0.45rem 0; line-height: 1.42;\">अगर आपको इस साल का वर्णन केवल एक शब्द में करना हो, तो वह शब्द क्या होगा? खुश, आभारी, रोमांचक, प्रेरणादायक, साहसिक, या कुछ बिल्कुल अलग?</p><p style=\"margin: 0 0 0.45rem 0; line-height: 1.42;\">उन पलों, अनुभवों, उपलब्धियों और यादों के बारे में सोचें जिन्होंने इस साल को खास बनाया। एक ऐसा शब्द चुनें जो सबसे अच्छी तरह बताता हो कि आपने इस साल कैसा महसूस किया और यह भी व्यक्त करें कि आपने वह शब्द क्यों चुना।</p><p style=\"margin: 0 0 0.5rem 0; line-height: 1.42;\">अब, टेम्पलेट का उपयोग करके अपने चुने हुए शब्द को Adobe Express की मदद से एक रचनात्मक और अर्थपूर्ण लोगो में बदलें!</p><div style=\"color: #eb1000; font-weight: 700; font-size: 0.84rem;\">एक साल। एक शब्द। असीम रचनात्मकता। अपनी भावना व्यक्त करें!</div>",
-        templateUrl: "https://new.express.adobe.com/design/template/urn:aaid:sc:VA6C2:4578130d-2832-5a31-b822-208b7d153abe?category=text&entryPoint=template&taskID=logo",
-        submitUrl: "https://docs.google.com/forms/d/e/1FAIpQLScu7n1TAs4qke7E8vrL-iyzpVzewa9ChQkpMB9wpOyv2cpbAQ/viewform",
-        videoUrl: "",
-        videoId: "",
-        videoTitle: "ट्यूटोरियल",
-        videoSubtitle: "डिज़ाइन करने से पहले देखें",
-        btnText: "गतिविधि टेम्पलेट",
-        watchBtnText: "▶ देखें"
-    }
+    en: VISION_BOARD_ACTIVITY,
+    hi: VISION_BOARD_ACTIVITY
 };
 
 const translations = {
@@ -226,9 +216,9 @@ const translations = {
         welcomeTitle: "Welcome to AIM",
         welcomeDesc: "AIM is a creative learning space for students in India. Every week you get fresh activities built on Adobe Express. Design posters, generate images, create videos, and build things that are yours.",
         activityOfMonthTag: "Activity of the Month",
-        activityOfMonthTitle: "One Year One Word",
-        independenceTitle: "One Year One Word",
-        independenceDesc: "One Word, One Feeling – My Year in a Word! Choose one word that best describes your year and turn it into a creative Adobe Express design.",
+        activityOfMonthTitle: "Future Me Vision Board: Dream It, Plan It, Create It!",
+        independenceTitle: "Future Me Vision Board: Dream It, Plan It, Create It!",
+        independenceDesc: "Imagine the person you aspire to become, explore your goals, and create a personalised Vision Board using Adobe Express!",
         englishTab: "English",
         hindiTab: "Hindi",
         exploreActivityBtn: "Activity Template",
@@ -373,9 +363,9 @@ const translations = {
         welcomeTitle: "AIM में आपका स्वागत है",
         welcomeDesc: "AIM भारत में छात्रों के लिए एक रचनात्मक शिक्षण स्थल है। हर हफ्ते आपको Adobe Express पर बनी नई गतिविधियाँ मिलती हैं। पोस्टर डिज़ाइन करें, इमेजेस जनरेट करें, वीडियो बनाएँ, और अपनी चीज़ें बनाएँ।",
         activityOfMonthTag: "महीने की गतिविधि",
-        activityOfMonthTitle: "एक साल, एक शब्द",
-        independenceTitle: "एक साल, एक शब्द",
-        independenceDesc: "एक शब्द, एक भावना – एक शब्द में मेरा साल! ऐसा एक शब्द चुनें जो आपके इस साल को सबसे बेहतर दर्शाता हो और Adobe Express से उसे रचनात्मक रूप दें।",
+        activityOfMonthTitle: "Future Me Vision Board: Dream It, Plan It, Create It!",
+        independenceTitle: "Future Me Vision Board: Dream It, Plan It, Create It!",
+        independenceDesc: "Imagine the person you aspire to become, explore your goals, and create a personalised Vision Board using Adobe Express!",
         englishTab: "English",
         hindiTab: "Hindi",
         exploreActivityBtn: "गतिविधि टेम्पलेट",
@@ -3891,12 +3881,16 @@ function updateAotmModalDisplay(lang) {
     const targetLang = (lang === 'hi') ? 'hi' : 'en';
     const aotmData = MONTHLY_ACTIVITIES[targetLang] || MONTHLY_ACTIVITIES.en;
     const isComingSoon = Boolean(aotmData.comingSoon);
+    const isEnglishOnly = Boolean(aotmData.englishOnly);
 
     const titleEl = document.getElementById('aotm-modal-title');
     if (titleEl) titleEl.textContent = aotmData.title;
 
     const descEl = document.getElementById('aotm-modal-desc');
     if (descEl) descEl.innerHTML = aotmData.desc;
+
+    const modalLangToggle = document.getElementById('aotm-modal-lang-toggle');
+    if (modalLangToggle) modalLangToggle.classList.toggle('hidden', isEnglishOnly);
 
     const comingSoonBox = document.getElementById('aotm-modal-coming-soon');
     const comingSoonActions = document.getElementById('aotm-modal-coming-soon-actions');
@@ -3942,7 +3936,7 @@ function updateAotmModalDisplay(lang) {
         const submitBtn = document.getElementById('aotm-modal-submit-btn');
         if (submitBtn) {
             if (aotmData.submitUrl) submitBtn.href = aotmData.submitUrl;
-            submitBtn.textContent = targetLang === 'hi' ? 'लिंक जमा करें' : 'Submit Link';
+            submitBtn.textContent = (!isEnglishOnly && targetLang === 'hi') ? 'लिंक जमा करें' : 'Submit Link';
         }
     }
 
